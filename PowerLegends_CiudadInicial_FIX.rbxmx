@@ -1,0 +1,1747 @@
+<roblox version="4"><External>null</External><External>nil</External><Item class="Model" referent="RBX1AD109986D0145EEA4F2"><Properties><string name="Name">POWER LEGENDS - Ciudad Inicial FIX</string></Properties><Item class="Part" referent="RBXA4DF1FF407DC4E90BA4A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>-1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">5402702</Color3uint8><token name="Material">272</token>
+<string name="Name">Ciudad - Terreno</string><Vector3 name="Size"><X>300</X><Y>2</Y><Z>300</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8FE8E83801424BE9A855"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961462</Color3uint8><token name="Material">272</token>
+<string name="Name">Avenida Norte Sur</string><Vector3 name="Size"><X>34</X><Y>0.4</Y><Z>300</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX938AED06FC02414295C6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961462</Color3uint8><token name="Material">272</token>
+<string name="Name">Avenida Este Oeste</string><Vector3 name="Size"><X>300</X><Y>0.4</Y><Z>34</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9D0A407D9F514D01A4D0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-20</X><Y>0.35</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">11513768</Color3uint8><token name="Material">272</token>
+<string name="Name">Banqueta avenida</string><Vector3 name="Size"><X>5</X><Y>0.7</Y><Z>300</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7AE3A54DADF1473B88AD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>20</X><Y>0.35</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">11513768</Color3uint8><token name="Material">272</token>
+<string name="Name">Banqueta avenida</string><Vector3 name="Size"><X>5</X><Y>0.7</Y><Z>300</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC4E2161C8D8543E685BC"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.35</Y><Z>-20</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">11513768</Color3uint8><token name="Material">272</token>
+<string name="Name">Banqueta transversal</string><Vector3 name="Size"><X>300</X><Y>0.7</Y><Z>5</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1A6FA1B333CB49868097"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.35</Y><Z>20</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">11513768</Color3uint8><token name="Material">272</token>
+<string name="Name">Banqueta transversal</string><Vector3 name="Size"><X>300</X><Y>0.7</Y><Z>5</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX620394DEE6FA4918BAD8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-135</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX48BBD2CA4120414B9406"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-117</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX25424FF0C6684426AB27"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-99</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB6BBBFD2727D4CD1A325"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-81</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX23E88F50E57E401AB666"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-63</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7B2A4DE6E8E84606A333"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-45</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXFF082EFD49304EE38938"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA5D54830B42F4FB4B7D0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>-9</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX30F8F50795444DCD9AA6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>9</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX518D67B61B0E4979A4FD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>27</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCCBFCFC2D61240F4B5B2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>45</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCF406E20A56F4CE2B789"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>63</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2BCB5D0D767040769744"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>81</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX974E767E38C446B8AE98"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>99</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB5C7B77D30404935B046"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>117</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA3E22662B3EB4C79ADEF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.24</Y><Z>135</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>0.7</X><Y>0.08</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3BED7EF21990420AA33A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-135</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA2757CEB8F484FAFA2B4"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-117</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDF40F7D54D6544EA9BBE"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-99</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8F759FC410864A1295AB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-81</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX25F57B348564438591E2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-63</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX126781B160FC4725B253"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-45</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB1A6B52F808F47BB9DC1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-27</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7471505E2705459BA1FF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-9</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4C2B0C7976ED46A88C93"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>9</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1096C2DB7B434FE4BEA7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>27</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCA30946530074DC788EF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>45</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6603140FD8014D968BE2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>63</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDEAA415504C64FEA96A1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>81</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1358D8CDA106491189CF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>99</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX056079F9E3614FCDB907"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>117</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX29773F13B39B47CEA812"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>135</X><Y>0.24</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16112730</Color3uint8><token name="Material">288</token>
+<string name="Name">Linea amarilla</string><Vector3 name="Size"><X>9</X><Y>0.08</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD6ECDB3E17784F5D9B4D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-75</X><Y>21.8</Y><Z>-75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">12568269</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 1 - estructura</string><Vector3 name="Size"><X>30</X><Y>42</Y><Z>34</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD04031B110994D15B00B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-75</X><Y>43.5</Y><Z>-75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 1 - techo</string><Vector3 name="Size"><X>31</X><Y>1.5</Y><Z>35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6371D6F7ACBD49E1AD13"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-75</X><Y>23.900000000000002</Y><Z>-92.14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 1 - franja</string><Vector3 name="Size"><X>24.599999999999998</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX88ADC3FB43E24CDAAC18"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.8</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX380F15737BF2485C941C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB83319605C114CF2BAE8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.39999999999999</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX31E95756BBCC42C0A7D4"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.19999999999999</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7893BCEFDCA9491EB18D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.8</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXFBF1D22E67BF47FABF3A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4FE37C84009D4DA197F8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.39999999999999</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEFD3962312BF41429F8D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.19999999999999</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB9F1728EC1C84A2D85C0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.8</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA4CE53DC01AA4F78AC40"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1102F1B0A5E944679BE3"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.39999999999999</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1B1C6773C0F94B8A93E6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.19999999999999</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX705BE2B0BCE44B4CAD94"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.8</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD668CEF99C19415FAF7A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9B9833AAFE8F4414A57B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.39999999999999</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX362BF469A85E4C27B369"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.19999999999999</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4EB17E2186654F1D8ED2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.8</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX201E307F9B18488A9044"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.6</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXABD37B5CB0BA4CD39D1C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.39999999999999</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2244E866E29A4737B0A9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-70.19999999999999</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 1</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7B8A0724F2A04EEA95F9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-75</X><Y>2.4</Y><Z>-92.34</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 1</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAC5CF3F84C3C4069ADC2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35</X><Y>15.8</Y><Z>-78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">12497303</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 2 - estructura</string><Vector3 name="Size"><X>24</X><Y>30</Y><Z>28</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC1C43E6205F241E3A134"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35</X><Y>31.5</Y><Z>-78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 2 - techo</string><Vector3 name="Size"><X>25</X><Y>1.5</Y><Z>29</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4E7935829D25456F9007"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35</X><Y>17.3</Y><Z>-92.14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 2 - franja</string><Vector3 name="Size"><X>19.68</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA2F23BD7F28D4E39A33E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.2</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6D0CBDC27B8D44FB8E70"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35.0</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7A19B176286741299F7F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-31.800000000000004</X><Y>4.0</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX39D25D10C04D4AEABAFA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.2</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAF9296857F8F49D198DF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35.0</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5019CD88D475426B9727"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-31.800000000000004</X><Y>9.2</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEC3FCFB26ECA46028C82"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.2</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX58DC9A3370314D55AF99"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35.0</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD41D444B2C6E436692D9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-31.800000000000004</X><Y>14.4</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA510E30677264CECBC5C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.2</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX738D3F7C3E71432EA913"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35.0</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC3AA89FB32E94F57ABFA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-31.800000000000004</X><Y>19.6</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2A1E8E9CBC61406CA4C7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.2</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC73F72E2070343299444"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35.0</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB2C9E1FE487645B2BAA1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-31.800000000000004</X><Y>24.8</Y><Z>-92.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 2</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC3B3E519A7B4401F96C8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-35</X><Y>2.4</Y><Z>-92.34</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 2</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX249D2E14C0784DBAAD6F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>75</X><Y>26.8</Y><Z>-75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">10794436</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 3 - estructura</string><Vector3 name="Size"><X>34</X><Y>52</Y><Z>30</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX935F5613F56649B89AFF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>75</X><Y>53.5</Y><Z>-75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 3 - techo</string><Vector3 name="Size"><X>35</X><Y>1.5</Y><Z>31</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX15E1543D25484F308373"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>75</X><Y>29.400000000000002</Y><Z>-90.14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 3 - franja</string><Vector3 name="Size"><X>27.88</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4C26B95AE7FF4CA498B2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>70.2</X><Y>4.0</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX471A0A949D3748A9B8C6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>73.4</X><Y>4.0</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA80EE8CD406C415696FA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76.60000000000001</X><Y>4.0</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2DDF801994B948EDA70B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>79.80000000000001</X><Y>4.0</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX728F792667DB4106A35F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>70.2</X><Y>9.2</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3EA7E1EA9BB24D69B8A0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>73.4</X><Y>9.2</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX83BBFA9FC85F4546ADB9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76.60000000000001</X><Y>9.2</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB87DB68BE4E04397AC1B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>79.80000000000001</X><Y>9.2</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDF2A357E98044BDB99FD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>70.2</X><Y>14.4</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE2EBD8ADF57E4098B450"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>73.4</X><Y>14.4</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8044665DF2CC4CE794A2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76.60000000000001</X><Y>14.4</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE906F7D324A848FAA930"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>79.80000000000001</X><Y>14.4</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA97255C50EC546D5AC51"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>70.2</X><Y>19.6</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX38BCEC62725C486AA548"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>73.4</X><Y>19.6</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX483D1F2DF6364E9DAA48"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76.60000000000001</X><Y>19.6</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX35129D5C46D0448E8EC9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>79.80000000000001</X><Y>19.6</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD1C9A7C372234A2E9D27"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>70.2</X><Y>24.8</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF290042118974DB7B446"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>73.4</X><Y>24.8</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX403962B5603340A28D77"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76.60000000000001</X><Y>24.8</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4E8F10392EA14DF4AD4D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>79.80000000000001</X><Y>24.8</Y><Z>-90.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 3</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7AA76ECDF2CE45A897D6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>75</X><Y>2.4</Y><Z>-90.34</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 3</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX761E8E1515B34C0BB3EB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>17.8</Y><Z>-78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">13484458</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 4 - estructura</string><Vector3 name="Size"><X>26</X><Y>34</Y><Z>26</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX787DA700E2D44908879F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>35.5</Y><Z>-78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 4 - techo</string><Vector3 name="Size"><X>27</X><Y>1.5</Y><Z>27</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX79E4327F4D424B2FA017"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>19.500000000000004</Y><Z>-91.14</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 4 - franja</string><Vector3 name="Size"><X>21.32</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF2C0840A043C4A4B8F09"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>4.0</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7D2EC6B338B34963B545"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>4.0</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8E3BF0F5A07A47B897F8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>4.0</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9114E83D53F4474C99A6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>9.2</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX422CB62EA61D4E52AE4E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>9.2</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE91BDA1DBF5C4CFDAAD9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>9.2</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAF11DAC9CD29434683FD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>14.4</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2AE9EE4961744600BA49"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>14.4</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE6BD7072292B4A0F9856"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>14.4</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB61A5C4580374630B04A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>19.6</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX74DC6234919E4EEDB98D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>19.6</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCAC25C7E04174989AE70"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>19.6</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX900F5088645447B9B5FC"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>24.8</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5830916BAA904B7BBAB2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>24.8</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0DD50345C8834438B08F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>24.8</Y><Z>-91.29</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 4</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAA7ED392B55241029F47"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>2.4</Y><Z>-91.34</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 4</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX39D94F85FEF94146AA62"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-78</X><Y>19.8</Y><Z>75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">12172980</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 5 - estructura</string><Vector3 name="Size"><X>34</X><Y>38</Y><Z>36</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF47414FBC4BF47EEADBD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-78</X><Y>39.5</Y><Z>75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 5 - techo</string><Vector3 name="Size"><X>35</X><Y>1.5</Y><Z>37</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2CB64852B2A8402DA8FF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-78</X><Y>21.700000000000003</Y><Z>56.86</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 5 - franja</string><Vector3 name="Size"><X>27.88</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX10E326FA947A4A2B9DB1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-82.8</X><Y>4.0</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCA2B985558DF435DAB5F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.6</X><Y>4.0</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9BAA4358AA7F4BDAA165"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.39999999999999</X><Y>4.0</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDBE03FCC745946FB800A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.19999999999999</X><Y>4.0</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB6848FC94CE840FCB87B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-82.8</X><Y>9.2</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD20D5DAB3E774852BAE6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.6</X><Y>9.2</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEE6FEEA357334BFDBED2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.39999999999999</X><Y>9.2</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1DBD749CB5DF4E2393DC"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.19999999999999</X><Y>9.2</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX903EE847F906456C8DAB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-82.8</X><Y>14.4</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4DBA7D127F084765BFAF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.6</X><Y>14.4</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA60D9396B1664042A360"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.39999999999999</X><Y>14.4</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC19C424963324101A164"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.19999999999999</X><Y>14.4</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDD19E17311A3493CB364"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-82.8</X><Y>19.6</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB5B9943D8AAA43F2B3B5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.6</X><Y>19.6</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD19A8D332BB041F1B0A9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.39999999999999</X><Y>19.6</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7CCF7CEE475848B5A382"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.19999999999999</X><Y>19.6</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1D35A78DF8ED4CE8AF56"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-82.8</X><Y>24.8</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9C056F05B0C84DCA84E6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-79.6</X><Y>24.8</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX755E57871D884BC6BC63"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-76.39999999999999</X><Y>24.8</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX719B33ECEBEA40B096E3"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-73.19999999999999</X><Y>24.8</Y><Z>56.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 5</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDF56D1E37C104539BBFC"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-78</X><Y>2.4</Y><Z>56.66</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 5</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB3A2E17E21C748F6BF8A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38</X><Y>24.8</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">11188419</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 6 - estructura</string><Vector3 name="Size"><X>26</X><Y>48</Y><Z>30</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7114859B8BCB402CABD5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38</X><Y>49.5</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 6 - techo</string><Vector3 name="Size"><X>27</X><Y>1.5</Y><Z>31</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX63F32A5F7B7C46DABBB5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38</X><Y>27.200000000000003</Y><Z>62.86</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 6 - franja</string><Vector3 name="Size"><X>21.32</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8960976FD0D74189A40F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-41.2</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3751D57DD3D544D9AC9F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.0</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8F661D9D83E247A5BC84"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-34.800000000000004</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6567ED212DEA4406A803"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-41.2</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8F1F70B441DE45488B30"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.0</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE39C31364F024E3E8D7F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-34.800000000000004</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXACA79800D0074A3283E8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-41.2</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9314BD76C73F44BCB02E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.0</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0F6CCED6AF4D46A18CE5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-34.800000000000004</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEE880F5DDC3247798CD8"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-41.2</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6F2169A79E404C44BA0B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.0</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX107FA80FB81940068D91"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-34.800000000000004</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEE356610B45E4B61BAEA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-41.2</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE97EBCAAFD4E40919C89"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38.0</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEBD2D94CDFA14650871A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-34.800000000000004</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 6</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXFEDB79D2F9E343FCA672"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-38</X><Y>2.4</Y><Z>62.66</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 6</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3359007CCB3943C1A45B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76</X><Y>22.8</Y><Z>75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">13022631</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 7 - estructura</string><Vector3 name="Size"><X>34</X><Y>44</Y><Z>34</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEDAAEA304A1F48E2B90A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76</X><Y>45.5</Y><Z>75</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 7 - techo</string><Vector3 name="Size"><X>35</X><Y>1.5</Y><Z>35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC9942A12AE044D1D88F1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76</X><Y>25.000000000000004</Y><Z>57.86</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 7 - franja</string><Vector3 name="Size"><X>27.88</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX887EA7D64C2E45678739"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>71.2</X><Y>4.0</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1198928311694B20AEE9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>74.4</X><Y>4.0</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD6EBA590D8064912B392"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>77.60000000000001</X><Y>4.0</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF85C9ADA56FE447C8D17"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80.80000000000001</X><Y>4.0</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5673BC85F6BC411D9AB0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>71.2</X><Y>9.2</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2EAB2FC6BED74735B331"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>74.4</X><Y>9.2</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX923DC0F8ED8F4A499537"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>77.60000000000001</X><Y>9.2</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX338B92CF187343CF8795"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80.80000000000001</X><Y>9.2</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX524055AB66BC4219B24A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>71.2</X><Y>14.4</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD51AB8E3A5194CCFAB1C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>74.4</X><Y>14.4</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0872E411168142CE99A6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>77.60000000000001</X><Y>14.4</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDDC30259C13548DE9428"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80.80000000000001</X><Y>14.4</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX398800F4BDE04DCAAF6E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>71.2</X><Y>19.6</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC3EABF4E80204121ADAB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>74.4</X><Y>19.6</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC60953867A254877B4F4"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>77.60000000000001</X><Y>19.6</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0BCEF6F125F845BDBA0E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80.80000000000001</X><Y>19.6</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAD05BA0DF6104E9D89A1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>71.2</X><Y>24.8</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF0AD115A01CC48BDAD4B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>74.4</X><Y>24.8</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX05AED5DD1B6540569F55"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>77.60000000000001</X><Y>24.8</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF1E4B98E7D6B475DAC2F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80.80000000000001</X><Y>24.8</Y><Z>57.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 7</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0044E1A2C64844A0B787"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>76</X><Y>2.4</Y><Z>57.66</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 7</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXFE9A255773864A4892B9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>15.8</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">12108491</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 8 - estructura</string><Vector3 name="Size"><X>26</X><Y>30</Y><Z>30</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBA6EC080AB60463C9E4A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>31.5</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4277838</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 8 - techo</string><Vector3 name="Size"><X>27</X><Y>1.5</Y><Z>31</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6DBB5C2693CC4FDC991F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>17.3</Y><Z>62.86</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2967135</Color3uint8><token name="Material">272</token>
+<string name="Name">Edificio 8 - franja</string><Vector3 name="Size"><X>21.32</X><Y>2</Y><Z>0.25</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX006C732ECDF54E7B82CB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX97B85B9697394DF7A2D6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3AD9A5A7F007457784C9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>4.0</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX116A8950B43E483582BF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0DAA319F57A54D8EB3F4"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4D117083420D4C4991AF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>9.2</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBAF2230EA98644E19F63"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9261DC8A6ABF4FCD8D1F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6B31511CF983409AAE38"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>14.4</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX75E707B8C97F4E5A94F0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX94E6CDBFC04546B29F11"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX839D6E8486F84033BAEA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>19.6</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX408D85128EFB449DB24C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>34.8</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX38F73DCC08444F9DACD7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38.0</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAC8E0DCDEC47430AAFB4"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>41.199999999999996</X><Y>24.8</Y><Z>62.71</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6005950</Color3uint8><token name="Material">288</token>
+<string name="Name">Ventana edificio 8</string><Vector3 name="Size"><X>2.2</X><Y>2.8</Y><Z>0.18</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAF7AC71CB2AE4DC48DBF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>38</X><Y>2.4</Y><Z>62.66</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3621195</Color3uint8><token name="Material">272</token>
+<string name="Name">Entrada edificio 8</string><Vector3 name="Size"><X>4</X><Y>4.5</Y><Z>0.2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9402C91C850C40BD8A95"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>90</X><Y>0.15</Y><Z>90</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4624715</Color3uint8><token name="Material">272</token>
+<string name="Name">Parque - césped</string><Vector3 name="Size"><X>42</X><Y>0.3</Y><Z>42</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBAF48CAEE85B45158FB3"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>78</X><Y>3</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6899755</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - tronco</string><Vector3 name="Size"><X>2</X><Y>6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA257B6A8900A419EAD14"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>78</X><Y>7.5</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3177791</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - copa</string><Vector3 name="Size"><X>8</X><Y>7</Y><Z>8</Z></Vector3>
+<token name="Shape">0</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX425A4D69039C49089DDB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>102</X><Y>3</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6899755</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - tronco</string><Vector3 name="Size"><X>2</X><Y>6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4491BDE4FF124B6AB884"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>102</X><Y>7.5</Y><Z>78</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3177791</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - copa</string><Vector3 name="Size"><X>8</X><Y>7</Y><Z>8</Z></Vector3>
+<token name="Shape">0</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC103E00F47844F52925C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>78</X><Y>3</Y><Z>102</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6899755</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - tronco</string><Vector3 name="Size"><X>2</X><Y>6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXE1D9F26C744A4EA4B8C1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>78</X><Y>7.5</Y><Z>102</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3177791</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - copa</string><Vector3 name="Size"><X>8</X><Y>7</Y><Z>8</Z></Vector3>
+<token name="Shape">0</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4D61288146B9460FB1E9"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>102</X><Y>3</Y><Z>102</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6899755</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - tronco</string><Vector3 name="Size"><X>2</X><Y>6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX523C93443C844C068C7B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>102</X><Y>7.5</Y><Z>102</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3177791</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - copa</string><Vector3 name="Size"><X>8</X><Y>7</Y><Z>8</Z></Vector3>
+<token name="Shape">0</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX12E21E96B0EA42FE9242"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>90</X><Y>3</Y><Z>90</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6899755</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - tronco</string><Vector3 name="Size"><X>2</X><Y>6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXF84E3D323FB042078CCB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>90</X><Y>7.5</Y><Z>90</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3177791</Color3uint8><token name="Material">272</token>
+<string name="Name">Arbol - copa</string><Vector3 name="Size"><X>8</X><Y>7</Y><Z>8</Z></Vector3>
+<token name="Shape">0</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC13CD25447AB47459BC2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>90</X><Y>0.8</Y><Z>90</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">9871530</Color3uint8><token name="Material">272</token>
+<string name="Name">Fuente - base</string><Vector3 name="Size"><X>12</X><Y>1.2</Y><Z>12</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBC7E46EEB31643668732"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>90</X><Y>1.5</Y><Z>90</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4631260</Color3uint8><token name="Material">288</token>
+<string name="Name">Fuente - agua</string><Vector3 name="Size"><X>9</X><Y>0.25</Y><Z>9</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1D1BA28CE0E04EEFAA75"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>-120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5ADABA238424452DA54F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>-120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAA619560636F4381BD6D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>-120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX87A797723D1B405AAC17"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>-120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD7F79AEAE302493EB122"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>-80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBD489E3E5A30421A929F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>-80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4B66BE0ED1FD49718485"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>-80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXB1B9FFC98FA347C58810"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>-80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4F7178475E16424A9246"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>-40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX391597A87C684606BD98"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>-40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX832A64C502BF4333844C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>-40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX078819E70E464F63A4AA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>-40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDDE50F6DE3CF4048B45B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX4306654B28764EECADF2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1946EA0DA7984CABA11F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX38C66F246A5B42918CB3"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX649775458E1148678AB5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBA9F4F697ADF4457BE30"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXAFB9CF87025E45B7B737"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX72D44CBD58ED44AD826C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>40</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCAA61C033D804CBDA4D0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC6EE1D54D77A476293AF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9CE592FABA644D8AB33D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA58F6D92EE7A4AA68219"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>80</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7F09C2E424B345C8BE30"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>5</Y><Z>120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX6B5336435E07469ABE8D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-24</X><Y>10.3</Y><Z>120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1188A8D47D44458D973E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>5</Y><Z>120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2D159C1BDEAF44C9BA6A"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>24</X><Y>10.3</Y><Z>120</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>3</X><Y>0.6</Y><Z>2</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX14F53DF7BA2149B69E37"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-120</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2EA18F24C8594775B0AD"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-120</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD6BEC7DD2D59444FB7AB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-120</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC6FE0DE8F2A24EF2BB52"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-120</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBBE5877A16814623B3E5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-80</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC3BBF567F85346B7B62F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-80</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX7CCA4ACA81A74CA3AB74"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-80</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX0B8F469EFA364C51BFE0"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-80</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5E28773F61F64FAB883C"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-40</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9CF60E445FAF433D978B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-40</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8CEB9E14AE94447EA0D1"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-40</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD6BFDC1716A949FE9EAF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-40</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXA4E12860B95C4C7993FA"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX73ECB65746B34F769192"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXCC5ACA0EE4C74E2D9DD7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5C458F94D561484DA5A6"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC2342AC079054EF89A93"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>40</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD3B15E38434F490D9E5E"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>40</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXD94E95535E7C4548B813"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>40</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEC22BFAC99E648C8970D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>40</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX1443E52D8C70474E8956"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXECC7300C8ABC4C15806D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8CD2F23A57DD4BB6B524"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX76FB1783F71B478B8FF5"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>80</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXEE45F7277A9540CEB49F"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>120</X><Y>5</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX73CC6BA0063C400B8AE7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>120</X><Y>10.3</Y><Z>-24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX63B9CB9531734C67AFBF"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>120</X><Y>5</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2961460</Color3uint8><token name="Material">272</token>
+<string name="Name">Farol - poste</string><Vector3 name="Size"><X>0.7</X><Y>10</Y><Z>0.7</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3A56DD818FEC4019B0F7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>120</X><Y>10.3</Y><Z>24</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16772000</Color3uint8><token name="Material">288</token>
+<string name="Name">Farol - lámpara</string><Vector3 name="Size"><X>2</X><Y>0.6</Y><Z>3</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX9C57A16FF50A4964BE33"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-25</X><Y>0.7</Y><Z>55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">7238520</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - plataforma</string><Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>4</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXC793890046E44A0794E7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-25</X><Y>5</Y><Z>55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2643325</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - techo</string><Vector3 name="Size"><X>10</X><Y>0.6</Y><Z>4</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX5E02E380B25C4C8894E7"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-29</X><Y>3</Y><Z>55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3619905</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - soporte</string><Vector3 name="Size"><X>0.35</X><Y>4</Y><Z>0.35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2915EB42999B4D93A619"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-21</X><Y>3</Y><Z>55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3619905</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - soporte</string><Vector3 name="Size"><X>0.35</X><Y>4</Y><Z>0.35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXDB626E689DD0416D8FAB"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>-25</X><Y>3</Y><Z>53.2</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6599885</Color3uint8><token name="Material">288</token>
+<string name="Name">Parada - cristal</string><Vector3 name="Size"><X>8</X><Y>4</Y><Z>0.15</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX2C45496255E34B91A7AE"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>25</X><Y>0.7</Y><Z>-55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">7238520</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - plataforma</string><Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>4</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8AA7395B7B8B42EEA663"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>25</X><Y>5</Y><Z>-55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">2643325</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - techo</string><Vector3 name="Size"><X>10</X><Y>0.6</Y><Z>4</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX3846A80122A0462EAC77"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>21</X><Y>3</Y><Z>-55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3619905</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - soporte</string><Vector3 name="Size"><X>0.35</X><Y>4</Y><Z>0.35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX451C274CCE6548D3823D"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>29</X><Y>3</Y><Z>-55</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">3619905</Color3uint8><token name="Material">272</token>
+<string name="Name">Parada - soporte</string><Vector3 name="Size"><X>0.35</X><Y>4</Y><Z>0.35</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBXBF580EF448844302BDC2"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>25</X><Y>3</Y><Z>-56.8</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">6599885</Color3uint8><token name="Material">288</token>
+<string name="Name">Parada - cristal</string><Vector3 name="Size"><X>8</X><Y>4</Y><Z>0.15</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item><Item class="Part" referent="RBX8AEE197EBD824862AA4B"><Properties>
+<bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+<CoordinateFrame name="CFrame"><X>0</X><Y>0.4</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">16765505</Color3uint8><token name="Material">288</token>
+<string name="Name">Spawn central</string><Vector3 name="Size"><X>8</X><Y>0.5</Y><Z>8</Z></Vector3>
+<token name="Shape">1</token><token name="formFactor">0</token>
+</Properties></Item></Item></roblox>
