@@ -1,0 +1,1052 @@
+<roblox version="4">
+<Item class="Workspace" referent="RBX6"><Properties><string name="Name">Workspace</string></Properties></Item>
+<Item class="ServerScriptService" referent="RBX9"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX7"><Properties><string name="Name">PuertoBravo_1_Mapa</string><ProtectedString name="Source"><![CDATA[-- PuertoBravo_1_Mapa  |  Script  |  ServerScriptService
+-- Construye la ciudad (modelos y objetos). Las reglas van en el script 2.
+local esperar = (task and task.wait) or wait
+local lanzar = (task and task.spawn) or spawn
+
+local viejo = workspace:FindFirstChild("PuertoBravo")
+if viejo then viejo:Destroy() end
+
+local function carpeta(nombre, padre)
+	local c = Instance.new("Folder")
+	c.Name = nombre
+	c.Parent = padre
+	return c
+end
+local ciudad = carpeta("PuertoBravo", workspace)
+local puntos = carpeta("Puntos", ciudad)
+local faroles = carpeta("Faroles", ciudad)
+
+local M = Enum.Material
+local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+
+local function bloque(nombre, sx, sy, sz, x, y, z, color, material, padre)
+	local p = Instance.new("Part")
+	p.Name = nombre
+	p.Anchored = true
+	p.Size = Vector3.new(sx, sy, sz)
+	p.Position = Vector3.new(x, y, z)
+	p.Color = color
+	p.Material = material or M.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = padre or ciudad
+	return p
+end
+
+local function punto(nombre, x, y, z)
+	local p = bloque(nombre, 2, 2, 2, x, y, z, rgb(255, 255, 255), nil, puntos)
+	p.Transparency = 1
+	p.CanCollide = false
+end
+
+local function rotular(etiqueta, texto)
+	etiqueta.BackgroundTransparency = 1
+	etiqueta.Size = UDim2.new(1, 0, 1, 0)
+	etiqueta.Font = Enum.Font.GothamBold
+	etiqueta.TextScaled = true
+	etiqueta.TextColor3 = rgb(255, 255, 255)
+	etiqueta.TextStrokeTransparency = 0.5
+	etiqueta.Text = texto
+end
+
+local function letrero(parte, texto, cara)
+	local g = Instance.new("SurfaceGui")
+	g.Face = cara
+	g.CanvasSize = Vector2.new(600, 110)
+	local t = Instance.new("TextLabel")
+	rotular(t, texto)
+	t.Parent = g
+	g.Parent = parte
+end
+
+local function cartel(parte, texto)
+	local b = Instance.new("BillboardGui")
+	b.Name = "Cartel"
+	b.Size = UDim2.new(0, 150, 0, 26)
+	b.StudsOffset = Vector3.new(0, 2, 0)
+	b.MaxDistance = 60
+	local t = Instance.new("TextLabel")
+	t.Name = "Texto"
+	rotular(t, texto)
+	t.Parent = b
+	b.Parent = parte
+end
+
+-- dir = 1: puerta hacia +Z   |   dir = -1: puerta hacia -Z
+local function edificio(nombre, cx, cz, w, d, alto, color, dir, rotulo)
+	local m = Instance.new("Model")
+	m.Name = nombre
+	m.Parent = ciudad
+	local y = 0.6 + alto / 2
+	local fz = cz + dir * (d / 2 - 0.5)
+	local lado = (w - 8) / 2
+	bloque("Piso", w, 0.3, d, cx, 0.7, cz, rgb(176, 142, 108), M.WoodPlanks, m)
+	bloque("Fondo", w, alto, 1, cx, y, cz - dir * (d / 2 - 0.5), color, M.Brick, m)
+	bloque("Izq", 1, alto, d - 2, cx - w / 2 + 0.5, y, cz, color, M.Brick, m)
+	bloque("Der", 1, alto, d - 2, cx + w / 2 - 0.5, y, cz, color, M.Brick, m)
+	bloque("FrenteIzq", lado, alto, 1, cx - 4 - lado / 2, y, fz, color, M.Brick, m)
+	bloque("FrenteDer", lado, alto, 1, cx + 4 + lado / 2, y, fz, color, M.Brick, m)
+	bloque("Dintel", 8, alto - 9, 1, cx, 9.6 + (alto - 9) / 2, fz, color, M.Brick, m)
+	local techo = bloque("Techo", w + 2, 1, d + 2, cx, 1.1 + alto, cz, rgb(62, 66, 78), M.Concrete, m)
+	local luz = Instance.new("PointLight")
+	luz.Range = 24
+	luz.Parent = techo
+	for _, s in ipairs({-1, 1}) do
+		local v = bloque("Ventana", lado - 3, 4, 0.2, cx + s * (4 + lado / 2), 6, fz + dir * 0.55, rgb(150, 212, 236), M.Glass, m)
+		v.Transparency = 0.3
+	end
+	local r = bloque("Rotulo", math.min(w - 4, 22), 2.6, 0.4, cx, alto - 1, fz + dir * 0.7, rgb(24, 32, 46), nil, m)
+	letrero(r, rotulo, dir == 1 and Enum.NormalId.Back or Enum.NormalId.Front)
+end
+
+local function persona(nombre, x, z, ropa)
+	local m = Instance.new("Model")
+	m.Name = nombre
+	m.Parent = ciudad
+	local torso = bloque("Torso", 2, 2, 1, x, 3.6, z, ropa, nil, m)
+	bloque("PiernaI", 0.9, 2, 1, x - 0.5, 1.6, z, rgb(40, 46, 64), nil, m)
+	bloque("PiernaD", 0.9, 2, 1, x + 0.5, 1.6, z, rgb(40, 46, 64), nil, m)
+	bloque("BrazoI", 0.9, 2, 1, x - 1.5, 3.6, z, ropa, nil, m)
+	bloque("BrazoD", 0.9, 2, 1, x + 1.5, 3.6, z, ropa, nil, m)
+	local cabeza = bloque("Cabeza", 1.4, 1.4, 1.4, x, 5.3, z, rgb(232, 188, 148), nil, m)
+	cartel(cabeza, nombre)
+	for _, p in ipairs(m:GetChildren()) do p.CanCollide = false end
+	m.PrimaryPart = torso
+	return m
+end
+
+local function arbol(x, z)
+	bloque("Tronco", 1.4, 8, 1.4, x, 4.6, z, rgb(122, 86, 56), M.Wood)
+	local copa = bloque("Copa", 8, 8, 8, x, 11, z, rgb(56, 138, 76), M.Grass)
+	copa.Shape = Enum.PartType.Ball
+end
+
+-- Suelo y calles
+bloque("Suelo", 400, 1, 400, 0, -0.3, 0, rgb(98, 148, 82), M.Grass)
+for _, c in ipairs({-90, 0, 90}) do
+	bloque("CalleX", 204, 0.2, 24, 0, 0.2, c, rgb(56, 58, 66), M.Asphalt)
+	bloque("CalleZ", 24, 0.2, 204, c, 0.21, 0, rgb(56, 58, 66), M.Asphalt)
+	for t = -72, 72, 18 do
+		if math.abs(t) > 12 then
+			bloque("Linea", 7, 0.1, 0.6, t, 0.33, c, rgb(250, 204, 70))
+			bloque("Linea", 0.6, 0.1, 7, c, 0.33, t, rgb(250, 204, 70))
+		end
+	end
+end
+for _, x in ipairs({-45, 45}) do
+	for _, z in ipairs({-45, 45}) do
+		bloque("Banqueta", 66, 0.6, 66, x, 0.3, z, rgb(178, 176, 170), M.Concrete)
+	end
+end
+
+-- Envíos (reparto)
+edificio("Envios", -45, -50, 40, 30, 14, rgb(170, 92, 70), 1, "Envíos La Gaviota")
+for i = 0, 5 do
+	bloque("Caja", 4, 4, 4, -60 + (i % 3) * 4.2, 2.9 + math.floor(i / 3) * 4, -60, rgb(196, 154, 100), M.Wood)
+end
+persona("Rita, capataz", -36, -52, rgb(236, 130, 40))
+punto("Almacen", -45, 3, -47)
+
+-- Tienda
+edificio("Tienda", 45, -50, 36, 28, 13, rgb(62, 118, 150), 1, "Abarrotes El Faro")
+bloque("Mostrador", 14, 3, 2.5, 45, 2.3, -53, rgb(120, 82, 54), M.WoodPlanks)
+persona("Don Chuy", 45, -57, rgb(40, 150, 110))
+for _, x in ipairs({31, 59}) do
+	bloque("Estante", 2, 7, 14, x, 4.3, -52, rgb(100, 72, 50), M.Wood)
+	for i = 0, 4 do
+		bloque("Producto", 2.4, 1.2, 1.6, x, 5 + (i % 2) * 2, -57 + i * 2.6, Color3.fromHSV(i / 5, 0.7, 0.9))
+	end
+end
+punto("Tienda", 45, 3, -50)
+
+-- Parque y punto de aparición
+bloque("Pasto", 56, 0.2, 56, -45, 0.65, 45, rgb(108, 172, 88), M.Grass)
+for _, v in ipairs({{-66, 24}, {-24, 24}, {-66, 66}, {-24, 66}, {-66, 45}}) do arbol(v[1], v[2]) end
+local estanque = bloque("Estanque", 14, 0.2, 10, -34, 0.85, 56, rgb(70, 160, 210), M.Glass)
+estanque.CanCollide = false
+for _, x in ipairs({-55, -35}) do
+	bloque("Banca", 7, 0.5, 2, x, 2, 32, rgb(140, 96, 60), M.Wood)
+	bloque("Respaldo", 7, 2, 0.4, x, 3.2, 31, rgb(140, 96, 60), M.Wood)
+end
+for _, v in ipairs(workspace:GetChildren()) do
+	if v:IsA("SpawnLocation") then v.Enabled = false end
+end
+local aparicion = Instance.new("SpawnLocation")
+aparicion.Anchored = true
+aparicion.Size = Vector3.new(10, 1, 10)
+aparicion.Position = Vector3.new(-45, 1.2, 45)
+aparicion.Color = rgb(22, 128, 130)
+aparicion.Duration = 8
+aparicion.Parent = ciudad
+
+-- Plaza de práctica
+local costal = bloque("Costal", 3, 6, 3, 45, 3.6, 45, rgb(200, 70, 60), M.Fabric)
+cartel(costal, "Costal de práctica")
+costal.Cartel.StudsOffset = Vector3.new(0, 4.5, 0)
+for i, x in ipairs({28, 45, 62}) do
+	bloque("Puesto", 10, 3, 5, x, 2.1, 66, rgb(130, 90, 60), M.Wood)
+	bloque("Toldo", 12, 0.5, 8, x, 8, 66, Color3.fromHSV(i / 3, 0.6, 0.9), M.Fabric)
+	bloque("Poste", 0.5, 7, 0.5, x - 5.5, 4.1, 69, rgb(80, 80, 90), M.Metal)
+	bloque("Poste", 0.5, 7, 0.5, x + 5.5, 4.1, 69, rgb(80, 80, 90), M.Metal)
+end
+
+-- Casas (destinos de reparto)
+local tonos = {rgb(226, 168, 90), rgb(196, 104, 120), rgb(110, 150, 196), rgb(128, 170, 120)}
+local n = 0
+for _, z in ipairs({-124, 124}) do
+	local dir = z < 0 and 1 or -1
+	for i, x in ipairs({-60, -20, 20, 60}) do
+		n = n + 1
+		edificio("Casa" .. n, x, z, 22, 20, 12, tonos[i], dir, "Casa " .. n)
+		bloque("Cama", 5, 1.5, 7, x - 6, 1.6, z - dir * 4, rgb(220, 228, 240), M.Fabric)
+		bloque("Mesa", 4, 2, 4, x + 6, 1.8, z - dir * 3, rgb(120, 82, 54), M.Wood)
+		punto("Casa_" .. n, x, 3, z + dir * 12)
+	end
+end
+
+-- Torres del horizonte
+for _, x in ipairs({-126, 126}) do
+	for _, z in ipairs({-48, 0, 48}) do
+		local alto = 40 + math.random(0, 30)
+		bloque("Torre", 30, alto, 30, x, alto / 2, z, rgb(92, 104, 128), M.Concrete)
+		for y = 7, alto - 6, 8 do
+			local v = bloque("Franja", 30.4, 3, 30.4, x, y, z, rgb(150, 205, 232), M.Glass)
+			v.Transparency = 0.2
+		end
+	end
+end
+
+-- Escondite
+bloque("Contenedor", 14, 8, 6, -58, 4.6, -71, rgb(40, 110, 120), M.CorrodedMetal)
+bloque("CajaOlvidada", 3, 2.4, 3, -72, 1.8, -73, rgb(230, 180, 50), M.Wood)
+punto("Cofre", -72, 3, -73)
+
+-- Basura que se puede barrer
+local basuras = {{-14, -30}, {14, 30}, {-60, -14}, {60, 14}, {-76, 30}, {76, -30}, {30, -14}, {-30, 14}, {-14, 60}, {14, -60}}
+for i, v in ipairs(basuras) do punto("Basura_" .. i, v[1], 1.6, v[2]) end
+
+-- Faroles
+for _, x in ipairs({-76, -14, 14, 76}) do
+	for _, z in ipairs({-76, -14, 14, 76}) do
+		bloque("Poste", 0.6, 12, 0.6, x, 6.6, z, rgb(60, 64, 76), M.Metal)
+		local foco = bloque("Foco", 1.6, 1, 1.6, x, 13, z, rgb(255, 222, 150), M.Neon, faroles)
+		local luz = Instance.new("PointLight")
+		luz.Range = 28
+		luz.Brightness = 1.5
+		luz.Enabled = false
+		luz.Parent = foco
+	end
+end
+
+-- Peatones que caminan
+local function caminar(m, cx, cz, paso)
+	local r = 29
+	local esquinas = {Vector3.new(cx - r, 3.6, cz - r), Vector3.new(cx + r, 3.6, cz - r), Vector3.new(cx + r, 3.6, cz + r), Vector3.new(cx - r, 3.6, cz + r)}
+	lanzar(function()
+		local i, pos = 1, esquinas[1]
+		while m.Parent do
+			local falta = esquinas[i] - pos
+			if falta.Magnitude <= paso then
+				pos = esquinas[i]
+				i = i % 4 + 1
+			else
+				pos = pos + falta.Unit * paso
+				m:PivotTo(CFrame.new(pos, pos + falta.Unit))
+			end
+			esperar(0.08)
+		end
+	end)
+end
+caminar(persona("Lupe", -74, -74, rgb(170, 80, 170)), -45, -45, 0.6)
+caminar(persona("Beto", 16, -74, rgb(70, 110, 200)), 45, -45, 0.5)
+caminar(persona("Nayeli", 16, 16, rgb(230, 90, 90)), 45, 45, 0.7)
+
+local listo = Instance.new("BoolValue")
+listo.Name = "Listo"
+listo.Parent = ciudad
+]]></ProtectedString></Properties></Item>
+<Item class="Script" referent="RBX8"><Properties><string name="Name">PuertoBravo_2_Servidor</string><ProtectedString name="Source"><![CDATA[-- PuertoBravo_2_Servidor  |  Script  |  ServerScriptService
+-- Datos, economía, trabajos, tienda, mochila y combate. Todo se valida aquí.
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local Lighting = game:GetService("Lighting")
+local DSS = game:GetService("DataStoreService")
+
+local esperar = (task and task.wait) or wait
+local lanzar = (task and task.spawn) or spawn
+local despues = (task and task.delay) or delay
+local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+
+local pedir = Instance.new("RemoteFunction")
+pedir.Name = "PB_Pedir"
+pedir.Parent = RS
+local aviso = Instance.new("RemoteEvent")
+aviso.Name = "PB_Aviso"
+aviso.Parent = RS
+
+local ciudad = workspace:WaitForChild("PuertoBravo")
+ciudad:WaitForChild("Listo")
+local puntos = ciudad:WaitForChild("Puntos")
+local costal = ciudad:WaitForChild("Costal")
+
+local okDS, banco = pcall(function() return DSS:GetDataStore("PuertoBravo_v1") end)
+if not okDS then banco = nil end
+
+local CATALOGO = {
+	{id = "refresco", nombre = "Refresco", tipo = "consumible", precio = 25, cura = 25, rareza = "Común", desc = "Recupera 25 de salud."},
+	{id = "botiquin", nombre = "Botiquín", tipo = "consumible", precio = 90, cura = 100, rareza = "Común", desc = "Recupera toda la salud."},
+	{id = "bate", nombre = "Bate", tipo = "arma", precio = 250, dano = 20, alcance = 7, rareza = "Poco común", desc = "Arma cuerpo a cuerpo, 20 de daño."},
+	{id = "remo", nombre = "Remo del puerto", tipo = "arma", precio = 700, nivel = 3, dano = 32, alcance = 8.5, rareza = "Raro", desc = "32 de daño y más alcance. Nivel 3."},
+	{id = "tenis", nombre = "Tenis veloces", tipo = "accesorio", precio = 400, nivel = 2, velocidad = 22, rareza = "Raro", desc = "Corres más rápido. Nivel 2."},
+}
+local ITEM = {}
+for _, it in ipairs(CATALOGO) do ITEM[it.id] = it end
+
+-- {x, z, radio}: parque, tienda y envíos
+local SEGURAS = {{-45, 45, 34}, {45, -50, 24}, {-45, -50, 26}}
+local MAPA = {
+	{texto = "Tienda", pos = puntos:WaitForChild("Tienda").Position},
+	{texto = "Envíos", pos = puntos:WaitForChild("Almacen").Position},
+	{texto = "Parque", pos = Vector3.new(-45, 0, 45)},
+	{texto = "Práctica", pos = costal.Position},
+}
+
+local datos, puedeGuardar, encargo, ultimo = {}, {}, {}, {}
+local basureros = {}
+
+local function nuevos()
+	return {dinero = 150, xp = 0, inv = {refresco = 2}, arma = "", accesorio = "", entregas = 0, basura = 0, derribos = 0, cofre = 0}
+end
+local function nivel(d) return math.floor(d.xp / 200) + 1 end
+
+local function mensaje(pl, texto) aviso:FireClient(pl, "mensaje", texto) end
+
+local function estado(pl)
+	local d = datos[pl]
+	return {
+		dinero = d.dinero, nivel = nivel(d), progreso = (d.xp % 200) / 200,
+		inv = d.inv, arma = d.arma, accesorio = d.accesorio,
+		entregas = d.entregas, basura = d.basura, derribos = d.derribos,
+		catalogo = CATALOGO, mapa = MAPA, meta = encargo[pl] and encargo[pl].meta,
+	}
+end
+
+local function actualizar(pl)
+	local d = datos[pl]
+	if not d then return end
+	local ls = pl:FindFirstChild("leaderstats")
+	if ls then
+		ls.Dinero.Value = d.dinero
+		ls.Nivel.Value = nivel(d)
+	end
+	aviso:FireClient(pl, "estado", estado(pl))
+end
+
+local function pagar(pl, dinero, xp, texto)
+	local d = datos[pl]
+	local antes = nivel(d)
+	d.dinero = d.dinero + dinero
+	d.xp = d.xp + xp
+	mensaje(pl, "+$" .. dinero .. "  " .. texto)
+	if nivel(d) > antes then mensaje(pl, "Subiste al nivel " .. nivel(d)) end
+	actualizar(pl)
+end
+
+local function raiz(pl) return pl.Character and pl.Character:FindFirstChild("HumanoidRootPart") end
+local function humano(pl) return pl.Character and pl.Character:FindFirstChildOfClass("Humanoid") end
+local function vivo(pl)
+	local h = humano(pl)
+	return h ~= nil and h.Health > 0
+end
+local function cerca(pl, pos, r)
+	local p = raiz(pl)
+	return p ~= nil and (p.Position - pos).Magnitude <= r
+end
+
+local function prompt(parte, accion, objeto, duracion, fn)
+	local p = Instance.new("ProximityPrompt")
+	p.ActionText = accion
+	p.ObjectText = objeto
+	p.HoldDuration = duracion
+	p.MaxActivationDistance = 10
+	p.RequiresLineOfSight = false
+	p.Parent = parte
+	p.Triggered:Connect(function(pl)
+		if datos[pl] and vivo(pl) then fn(pl) end
+	end)
+	return p
+end
+
+-- Trabajo 1: reparto
+local function terminarEncargo(pl)
+	encargo[pl] = nil
+	local p = pl.Character and pl.Character:FindFirstChild("Paquete")
+	if p then p:Destroy() end
+end
+
+local function darPaquete(pl)
+	local r = raiz(pl)
+	local p = Instance.new("Part")
+	p.Name = "Paquete"
+	p.Size = Vector3.new(1.6, 1.6, 1)
+	p.Color = rgb(196, 154, 100)
+	p.Material = Enum.Material.Wood
+	p.CanCollide = false
+	p.Massless = true
+	p.CFrame = r.CFrame * CFrame.new(0, 0.2, 1.1)
+	local w = Instance.new("WeldConstraint")
+	w.Part0 = r
+	w.Part1 = p
+	w.Parent = p
+	p.Parent = pl.Character
+end
+
+local almacen = puntos:WaitForChild("Almacen")
+prompt(almacen, "Tomar paquete", "Reparto", 0.5, function(pl)
+	if encargo[pl] then
+		mensaje(pl, "Ya llevas un paquete.")
+		return
+	end
+	local i = math.random(1, 8)
+	local destino = puntos:WaitForChild("Casa_" .. i).Position
+	local pago = 40 + math.floor((destino - almacen.Position).Magnitude / 4)
+	encargo[pl] = {casa = i, pago = pago, meta = {pos = destino, texto = "Entrega en la casa " .. i .. " ($" .. pago .. ")"}}
+	darPaquete(pl)
+	actualizar(pl)
+end)
+
+for i = 1, 8 do
+	prompt(puntos:WaitForChild("Casa_" .. i), "Entregar", "Casa " .. i, 0.5, function(pl)
+		local e = encargo[pl]
+		if not e or e.casa ~= i then
+			mensaje(pl, "Aquí no esperan un paquete tuyo.")
+			return
+		end
+		terminarEncargo(pl)
+		datos[pl].entregas = datos[pl].entregas + 1
+		pagar(pl, e.pago + (nivel(datos[pl]) - 1) * 5, 30, "Paquete entregado")
+	end)
+end
+
+-- Trabajo 2: barrer
+for i = 1, 10 do
+	local p = puntos:WaitForChild("Basura_" .. i)
+	local bolsa = Instance.new("Part")
+	bolsa.Name = "Bolsa"
+	bolsa.Shape = Enum.PartType.Ball
+	bolsa.Size = Vector3.new(2.2, 2.2, 2.2)
+	bolsa.Position = p.Position
+	bolsa.Color = rgb(40, 44, 52)
+	bolsa.Anchored = true
+	bolsa.CanCollide = false
+	bolsa.Parent = ciudad
+	local pr
+	pr = prompt(p, "Barrer", "Basura", 2.5, function(pl)
+		if not pr.Enabled then return end
+		pr.Enabled = false
+		bolsa.Transparency = 1
+		datos[pl].basura = datos[pl].basura + 1
+		pagar(pl, math.random(12, 20), 8, "Calle limpia")
+		despues(25, function()
+			pr.Enabled = true
+			bolsa.Transparency = 0
+		end)
+	end)
+	basureros[i] = {prompt = pr, pos = p.Position}
+end
+
+-- Escondite y tienda
+prompt(puntos:WaitForChild("Cofre"), "Abrir", "Caja olvidada", 2, function(pl)
+	local d = datos[pl]
+	local falta = 600 - (os.time() - d.cofre)
+	if falta > 0 then
+		mensaje(pl, "Está vacía. Vuelve en " .. math.ceil(falta / 60) .. " min.")
+		return
+	end
+	d.cofre = os.time()
+	pagar(pl, math.random(60, 150), 20, "Encontraste un escondite")
+end)
+prompt(puntos.Tienda, "Ver tienda", "Abarrotes El Faro", 0, function(pl)
+	aviso:FireClient(pl, "tienda")
+end)
+
+-- Combate
+local function enZonaSegura(pos)
+	for _, z in ipairs(SEGURAS) do
+		local dx, dz = pos.X - z[1], pos.Z - z[2]
+		if dx * dx + dz * dz <= z[3] * z[3] then return true end
+	end
+	return false
+end
+
+local function enfrente(origen, objetivo, alcance)
+	local v = objetivo - origen.Position
+	if v.Magnitude > alcance then return false end
+	return v.Magnitude < 0.1 or origen.CFrame.LookVector:Dot(v.Unit) > 0.3
+end
+
+local function golpear(pl, it, herramienta)
+	local anim = Instance.new("StringValue")
+	anim.Name = "toolanim"
+	anim.Value = "Slash"
+	anim.Parent = herramienta
+	despues(0.5, function() anim:Destroy() end)
+	local r = raiz(pl)
+	if not r then return end
+	if enfrente(r, costal.Position, it.alcance + 1) then
+		local texto = costal.Cartel.Texto
+		texto.Text = "-" .. it.dano
+		despues(0.5, function() texto.Text = "Costal de práctica" end)
+		return
+	end
+	if enZonaSegura(r.Position) then
+		mensaje(pl, "Zona segura: aquí no hay peleas.")
+		return
+	end
+	for _, otro in ipairs(Players:GetPlayers()) do
+		local o, h = raiz(otro), humano(otro)
+		if otro ~= pl and datos[otro] and o and h and h.Health > 0 and enfrente(r, o.Position, it.alcance)
+			and not enZonaSegura(o.Position) and not otro.Character:FindFirstChildOfClass("ForceField") then
+			h:TakeDamage(it.dano)
+			if h.Health <= 0 then
+				local botin = math.min(100, math.floor(datos[otro].dinero * 0.1))
+				datos[otro].dinero = datos[otro].dinero - botin
+				datos[pl].derribos = datos[pl].derribos + 1
+				actualizar(otro)
+				pagar(pl, botin, 25, "Derribaste a " .. otro.DisplayName)
+			end
+			return
+		end
+	end
+end
+
+local function borrarArma(contenedor)
+	if not contenedor then return end
+	for _, t in ipairs(contenedor:GetChildren()) do
+		if t:IsA("Tool") and t:FindFirstChild("PB") then t:Destroy() end
+	end
+end
+
+local function darArma(pl)
+	local mochila = pl:FindFirstChild("Backpack")
+	borrarArma(mochila)
+	borrarArma(pl.Character)
+	local it = ITEM[datos[pl].arma]
+	if not it or not mochila then return end
+	local t = Instance.new("Tool")
+	t.Name = it.nombre
+	t.CanBeDropped = false
+	local marca = Instance.new("BoolValue")
+	marca.Name = "PB"
+	marca.Parent = t
+	local h = Instance.new("Part")
+	h.Name = "Handle"
+	h.Size = Vector3.new(0.5, it.alcance / 2, 0.5)
+	h.Color = rgb(150, 104, 64)
+	h.Material = Enum.Material.Wood
+	h.CanCollide = false
+	h.Massless = true
+	h.Parent = t
+	t.GripPos = Vector3.new(0, -1.3, 0)
+	local listo = 0
+	t.Activated:Connect(function()
+		if tick() < listo or not vivo(pl) then return end
+		listo = tick() + 0.7
+		golpear(pl, it, t)
+	end)
+	t.Parent = mochila
+end
+
+local function aplicarVelocidad(pl)
+	local h = humano(pl)
+	local it = ITEM[datos[pl].accesorio]
+	if h then h.WalkSpeed = (it and it.velocidad) or 16 end
+end
+
+-- Mochila
+local function quitar(d, id)
+	d.inv[id] = d.inv[id] - 1
+	if d.inv[id] <= 0 then
+		d.inv[id] = nil
+		if d.arma == id then d.arma = "" end
+		if d.accesorio == id then d.accesorio = "" end
+	end
+end
+
+local function dejarEnElSuelo(pl, it)
+	local r = raiz(pl)
+	local caja = Instance.new("Part")
+	caja.Name = "Botin"
+	caja.Size = Vector3.new(1.5, 1.5, 1.5)
+	caja.Color = rgb(255, 178, 48)
+	caja.Anchored = true
+	caja.CanCollide = false
+	caja.Position = r.Position + r.CFrame.LookVector * 4 - Vector3.new(0, 2, 0)
+	caja.Parent = ciudad
+	local tomado = false
+	prompt(caja, "Recoger", it.nombre, 0.5, function(quien)
+		if tomado then return end
+		local d = datos[quien]
+		local tiene = d.inv[it.id] or 0
+		if (it.tipo ~= "consumible" and tiene > 0) or tiene >= 20 then
+			mensaje(quien, "No te cabe otro.")
+			return
+		end
+		tomado = true
+		d.inv[it.id] = tiene + 1
+		caja:Destroy()
+		actualizar(quien)
+	end)
+	despues(90, function()
+		if caja.Parent then caja:Destroy() end
+	end)
+end
+
+pedir.OnServerInvoke = function(pl, accion, id)
+	local inicio = tick()
+	while not datos[pl] and tick() - inicio < 15 do esperar(0.2) end
+	local d = datos[pl]
+	if not d or type(accion) ~= "string" then return nil end
+	if accion == "estado" then return estado(pl) end
+	if tick() - (ultimo[pl] or 0) < 0.25 then return nil end
+	ultimo[pl] = tick()
+
+	if accion == "cancelar" then
+		terminarEncargo(pl)
+		actualizar(pl)
+		return nil
+	end
+	if accion == "guiaBasura" then
+		local r, mejor = raiz(pl), nil
+		for _, b in ipairs(basureros) do
+			if r and b.prompt.Enabled and (not mejor or (b.pos - r.Position).Magnitude < (mejor - r.Position).Magnitude) then
+				mejor = b.pos
+			end
+		end
+		return mejor
+	end
+
+	local it = type(id) == "string" and ITEM[id]
+	if not it or not vivo(pl) then return nil end
+	local tengo = d.inv[id] or 0
+	local armaAntes = d.arma
+
+	if accion == "comprar" then
+		if not cerca(pl, puntos.Tienda.Position, 25) then
+			mensaje(pl, "Acércate al mostrador de la tienda.")
+		elseif nivel(d) < (it.nivel or 1) then
+			mensaje(pl, "Necesitas el nivel " .. it.nivel .. ".")
+		elseif it.tipo ~= "consumible" and tengo > 0 then
+			mensaje(pl, "Ya lo tienes.")
+		elseif tengo >= 20 then
+			mensaje(pl, "No te caben más.")
+		elseif d.dinero < it.precio then
+			mensaje(pl, "Te faltan $" .. (it.precio - d.dinero) .. ".")
+		else
+			d.dinero = d.dinero - it.precio
+			d.inv[id] = tengo + 1
+			mensaje(pl, "Compraste: " .. it.nombre)
+		end
+	elseif accion == "vender" and tengo > 0 then
+		if not cerca(pl, puntos.Tienda.Position, 25) then
+			mensaje(pl, "Acércate al mostrador de la tienda.")
+		else
+			quitar(d, id)
+			d.dinero = d.dinero + math.floor(it.precio / 2)
+		end
+	elseif accion == "usar" and tengo > 0 and it.tipo == "consumible" then
+		local h = humano(pl)
+		if h.Health >= h.MaxHealth then
+			mensaje(pl, "Tu salud está completa.")
+		else
+			h.Health = math.min(h.MaxHealth, h.Health + it.cura)
+			quitar(d, id)
+		end
+	elseif accion == "equipar" and tengo > 0 then
+		if it.tipo == "arma" then
+			d.arma = (d.arma == id) and "" or id
+		elseif it.tipo == "accesorio" then
+			d.accesorio = (d.accesorio == id) and "" or id
+		end
+	elseif accion == "soltar" and tengo > 0 then
+		quitar(d, id)
+		dejarEnElSuelo(pl, it)
+		mensaje(pl, "Lo soltaste. Desaparece en 90 s.")
+	end
+
+	if d.arma ~= armaAntes then darArma(pl) end
+	aplicarVelocidad(pl)
+	actualizar(pl)
+	return nil
+end
+
+-- Entrada, reaparición y guardado
+local function aparece(pl, personaje)
+	local h = personaje:WaitForChild("Humanoid", 10)
+	esperar(0.3)
+	if not h or not datos[pl] then return end
+	aplicarVelocidad(pl)
+	darArma(pl)
+	h.Died:Connect(function()
+		if encargo[pl] then
+			terminarEncargo(pl)
+			mensaje(pl, "Perdiste el paquete.")
+			actualizar(pl)
+		end
+	end)
+end
+
+local function cargar(pl)
+	local d, seguro = nuevos(), false
+	if banco then
+		for intento = 1, 3 do
+			local ok, r = pcall(function() return banco:GetAsync("u_" .. pl.UserId) end)
+			if ok then
+				seguro = true
+				if type(r) == "table" then
+					for k, v in pairs(r) do d[k] = v end
+				end
+				break
+			end
+			esperar(2)
+		end
+	end
+	return d, seguro
+end
+
+-- Si la carga falló, no se guarda, para no borrar el progreso anterior.
+local function guardar(pl)
+	local d = datos[pl]
+	if not d or not puedeGuardar[pl] then return end
+	local ok, err = pcall(function() banco:SetAsync("u_" .. pl.UserId, d) end)
+	if not ok then warn("No se pudo guardar: " .. tostring(err)) end
+end
+
+local function entra(pl)
+	local d, seguro = cargar(pl)
+	if not pl.Parent then return end
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	for _, nombre in ipairs({"Dinero", "Nivel"}) do
+		local v = Instance.new("IntValue")
+		v.Name = nombre
+		v.Parent = ls
+	end
+	ls.Parent = pl
+	datos[pl], puedeGuardar[pl] = d, seguro
+	pl.CharacterAdded:Connect(function(c) aparece(pl, c) end)
+	if pl.Character then
+		lanzar(function() aparece(pl, pl.Character) end)
+	end
+	actualizar(pl)
+	if not seguro then mensaje(pl, "Sin guardado: publica el juego y activa el acceso a API.") end
+end
+
+Players.PlayerAdded:Connect(entra)
+for _, pl in ipairs(Players:GetPlayers()) do
+	lanzar(function() entra(pl) end)
+end
+Players.PlayerRemoving:Connect(function(pl)
+	guardar(pl)
+	datos[pl], puedeGuardar[pl], encargo[pl], ultimo[pl] = nil, nil, nil, nil
+end)
+game:BindToClose(function()
+	for _, pl in ipairs(Players:GetPlayers()) do guardar(pl) end
+	esperar(3)
+end)
+lanzar(function()
+	while true do
+		esperar(120)
+		for _, pl in ipairs(Players:GetPlayers()) do guardar(pl) end
+	end
+end)
+
+-- Día y noche (un día dura unos 10 minutos)
+lanzar(function()
+	Lighting.ClockTime = 10
+	while true do
+		Lighting.ClockTime = (Lighting.ClockTime + 0.02) % 24
+		local noche = Lighting.ClockTime < 6 or Lighting.ClockTime > 18
+		for _, f in ipairs(ciudad.Faroles:GetChildren()) do
+			local luz = f:FindFirstChildOfClass("PointLight")
+			if luz then luz.Enabled = noche end
+		end
+		esperar(0.5)
+	end
+end)
+]]></ProtectedString></Properties></Item>
+</Item>
+<Item class="StarterPlayer" referent="RBX12"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX11"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX10"><Properties><string name="Name">PuertoBravo_3_Cliente</string><ProtectedString name="Source"><![CDATA[-- PuertoBravo_3_Cliente  |  LocalScript  |  StarterPlayer > StarterPlayerScripts
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
+
+local lanzar = (task and task.spawn) or spawn
+local despues = (task and task.delay) or delay
+
+local jugador = Players.LocalPlayer
+local pedir = RS:WaitForChild("PB_Pedir")
+local aviso = RS:WaitForChild("PB_Aviso")
+pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Health, false) end)
+
+local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+local TINTA, MAR, MANGO = rgb(24, 32, 46), rgb(22, 128, 130), rgb(255, 178, 48)
+local CORAL, BLANCO, GRIS = rgb(228, 84, 80), rgb(248, 250, 252), rgb(48, 60, 80)
+
+local function crear(clase, props, padre)
+	local o = Instance.new(clase)
+	for k, v in pairs(props) do o[k] = v end
+	o.Parent = padre
+	return o
+end
+local function redondo(o) crear("UICorner", {CornerRadius = UDim.new(0, 10)}, o) end
+local function caja(padre, pos, tam, color)
+	local f = crear("Frame", {Position = pos, Size = tam, BackgroundColor3 = color, BorderSizePixel = 0}, padre)
+	redondo(f)
+	return f
+end
+local function texto(padre, t, pos, tam, medida, color)
+	return crear("TextLabel", {Text = t, Position = pos, Size = tam, TextSize = medida, TextColor3 = color or BLANCO,
+		BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left}, padre)
+end
+local function boton(padre, t, pos, tam, color, fn)
+	local b = crear("TextButton", {Text = t, Position = pos, Size = tam, BackgroundColor3 = color, BorderSizePixel = 0,
+		TextColor3 = color == MANGO and TINTA or BLANCO, Font = Enum.Font.GothamBold, TextSize = 14}, padre)
+	redondo(b)
+	b.Activated:Connect(fn)
+	return b
+end
+
+local gui = crear("ScreenGui", {Name = "PuertoBravo", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, jugador:WaitForChild("PlayerGui"))
+
+-- Datos del jugador
+local hud = caja(gui, UDim2.new(0, 10, 0.5, -100), UDim2.new(0, 190, 0, 84), TINTA)
+local lDinero = texto(hud, "$0", UDim2.new(0, 10, 0, 4), UDim2.new(1, -20, 0, 28), 24, MANGO)
+local lNivel = texto(hud, "Nivel 1", UDim2.new(0, 10, 0, 32), UDim2.new(1, -20, 0, 18), 14)
+local fondoXP = caja(hud, UDim2.new(0, 10, 0, 53), UDim2.new(1, -20, 0, 6), GRIS)
+local barraXP = caja(fondoXP, UDim2.new(0, 0, 0, 0), UDim2.new(0, 0, 1, 0), MAR)
+local fondoVida = caja(hud, UDim2.new(0, 10, 0, 66), UDim2.new(1, -20, 0, 10), GRIS)
+local barraVida = caja(fondoVida, UDim2.new(0, 0, 0, 0), UDim2.new(1, 0, 1, 0), CORAL)
+
+-- Avisos
+local avisos = crear("Frame", {AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -90),
+	Size = UDim2.new(0, 300, 0, 140), BackgroundTransparency = 1, ZIndex = 3}, gui)
+crear("UIListLayout", {Padding = UDim.new(0, 4), VerticalAlignment = Enum.VerticalAlignment.Bottom}, avisos)
+local function avisar(t)
+	local l = texto(avisos, t, UDim2.new(), UDim2.new(1, 0, 0, 32), 14)
+	l.BackgroundTransparency = 0.1
+	l.BackgroundColor3 = TINTA
+	l.TextXAlignment = Enum.TextXAlignment.Center
+	redondo(l)
+	despues(3.5, function() l:Destroy() end)
+end
+
+-- Panel central
+local panel = caja(gui, UDim2.new(0.5, 0, 0.5, 0), UDim2.new(0.9, 0, 0.8, 0), TINTA)
+panel.AnchorPoint = Vector2.new(0.5, 0.5)
+panel.Visible = false
+panel.ZIndex = 2
+crear("UISizeConstraint", {MaxSize = Vector2.new(420, 440)}, panel)
+local titulo = texto(panel, "", UDim2.new(0, 14, 0, 6), UDim2.new(1, -70, 0, 34), 20)
+local lista = crear("ScrollingFrame", {Position = UDim2.new(0, 10, 0, 48), Size = UDim2.new(1, -20, 1, -58),
+	BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 5}, panel)
+
+local S, abierto, meta, puntoJugador, marco = nil, nil, nil, nil, nil
+local function cerrar()
+	abierto = nil
+	puntoJugador = nil
+	panel.Visible = false
+end
+boton(panel, "X", UDim2.new(1, -46, 0, 6), UDim2.new(0, 36, 0, 36), CORAL, cerrar)
+
+local function pide(accion, id)
+	lanzar(function() pedir:InvokeServer(accion, id) end)
+end
+
+local filas = 0
+local function fila(nombre, detalle, botones)
+	local f = caja(lista, UDim2.new(0, 0, 0, filas * 108), UDim2.new(1, -8, 0, 100), GRIS)
+	texto(f, nombre, UDim2.new(0, 10, 0, 4), UDim2.new(1, -20, 0, 20), 15, MANGO)
+	texto(f, detalle, UDim2.new(0, 10, 0, 24), UDim2.new(1, -20, 0, 34), 13)
+	for i, b in ipairs(botones) do
+		boton(f, b[1], UDim2.new(0, 10 + (i - 1) * 118, 0, 60), UDim2.new(0, 110, 0, 34), b[2], b[3])
+	end
+	filas = filas + 1
+	lista.CanvasSize = UDim2.new(0, 0, 0, filas * 108)
+end
+
+local function guiar(pos, nombre)
+	if S.meta then
+		avisar("Primero entrega o cancela tu paquete.")
+		return
+	end
+	meta = {pos = pos, texto = nombre}
+	cerrar()
+end
+
+local function lugar(nombre)
+	for _, p in ipairs(S.mapa) do
+		if p.texto == nombre then return p.pos end
+	end
+end
+
+local vistas = {}
+vistas.Tienda = function()
+	for _, it in ipairs(S.catalogo) do
+		local botones = {{"Comprar $" .. it.precio, MANGO, function() pide("comprar", it.id) end}}
+		if (S.inv[it.id] or 0) > 0 then
+			table.insert(botones, {"Vender $" .. math.floor(it.precio / 2), MAR, function() pide("vender", it.id) end})
+		end
+		fila(it.nombre .. "  (" .. it.rareza .. ")", it.desc, botones)
+	end
+end
+
+vistas.Mochila = function()
+	for _, it in ipairs(S.catalogo) do
+		local n = S.inv[it.id] or 0
+		if n > 0 then
+			local principal
+			if it.tipo == "consumible" then
+				principal = {"Usar", MANGO, function() pide("usar", it.id) end}
+			else
+				local puesto = S.arma == it.id or S.accesorio == it.id
+				principal = {puesto and "Quitar" or "Equipar", MANGO, function() pide("equipar", it.id) end}
+			end
+			fila(it.nombre .. "  x" .. n, it.rareza .. ". " .. it.desc,
+				{principal, {"Soltar", CORAL, function() pide("soltar", it.id) end}})
+		end
+	end
+	if filas == 0 then
+		fila("Mochila vacía", "Compra objetos en Abarrotes El Faro.", {{"Guiarme", MAR, function() guiar(lugar("Tienda"), "Tienda") end}})
+	end
+end
+
+vistas.Trabajos = function()
+	fila("Repartidor", "Toma un paquete en Envíos y llévalo a la casa marcada.",
+		{{"Guiarme", MAR, function() guiar(lugar("Envíos"), "Envíos La Gaviota") end}})
+	fila("Barrendero", "Barre las bolsas de basura de las banquetas.", {{"Guiarme", MAR, function()
+		lanzar(function()
+			local pos = pedir:InvokeServer("guiaBasura")
+			if pos then guiar(pos, "Basura") else avisar("La ciudad está limpia. Espera un momento.") end
+		end)
+	end}})
+	fila("Tus números", "Entregas: " .. S.entregas .. "   Bolsas: " .. S.basura .. "   Derribos: " .. S.derribos, {})
+end
+
+vistas.Mapa = function()
+	lista.Visible = false
+	local m = crear("Frame", {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 48), Size = UDim2.new(1, -20, 1, -58),
+		BackgroundColor3 = rgb(98, 148, 82), BorderSizePixel = 0}, panel)
+	marco = m
+	crear("UIAspectRatioConstraint", {AspectRatio = 1}, m)
+	local function a(v) return (v + 150) / 300 end
+	for _, c in ipairs({-90, 0, 90}) do
+		crear("Frame", {Position = UDim2.new(a(-102), 0, a(c - 12), 0), Size = UDim2.new(204 / 300, 0, 24 / 300, 0), BackgroundColor3 = GRIS, BorderSizePixel = 0}, m)
+		crear("Frame", {Position = UDim2.new(a(c - 12), 0, a(-102), 0), Size = UDim2.new(24 / 300, 0, 204 / 300, 0), BackgroundColor3 = GRIS, BorderSizePixel = 0}, m)
+	end
+	for _, p in ipairs(S.mapa) do
+		local b = boton(m, p.texto, UDim2.new(a(p.pos.X), -34, a(p.pos.Z), -11), UDim2.new(0, 68, 0, 22), TINTA, function() guiar(p.pos, p.texto) end)
+		b.TextSize = 12
+	end
+	puntoJugador = caja(m, UDim2.new(0.5, 0, 0.5, 0), UDim2.new(0, 12, 0, 12), CORAL)
+	puntoJugador.AnchorPoint = Vector2.new(0.5, 0.5)
+	puntoJugador.ZIndex = 3
+end
+
+local function pintar()
+	if not abierto or not S then return end
+	local altura = lista.CanvasPosition
+	for _, h in ipairs(lista:GetChildren()) do h:Destroy() end
+	filas = 0
+	puntoJugador = nil
+	if marco then marco:Destroy() end
+	marco = nil
+	lista.Visible = true
+	titulo.Text = abierto
+	vistas[abierto]()
+	lista.CanvasPosition = altura
+end
+
+local function abrir(nombre)
+	if not S then return end
+	if abierto == nombre then
+		cerrar()
+		return
+	end
+	abierto = nombre
+	panel.Visible = true
+	lista.CanvasPosition = Vector2.new(0, 0)
+	pintar()
+end
+
+for i, nombre in ipairs({"Mochila", "Trabajos", "Mapa"}) do
+	boton(gui, nombre, UDim2.new(0, 10 + (i - 1) * 76, 0.5, -10), UDim2.new(0, 72, 0, 40), MAR, function() abrir(nombre) end)
+end
+
+-- Objetivo y guía
+local barra = caja(gui, UDim2.new(0.5, 0, 0, 10), UDim2.new(0, 300, 0, 46), TINTA)
+barra.AnchorPoint = Vector2.new(0.5, 0)
+barra.Visible = false
+local lMeta = texto(barra, "", UDim2.new(0, 10, 0, 0), UDim2.new(1, -96, 1, 0), 13)
+local bMeta = boton(barra, "Quitar", UDim2.new(1, -80, 0, 7), UDim2.new(0, 72, 0, 32), CORAL, function()
+	if meta and meta.trabajo then pide("cancelar") else meta = nil end
+end)
+local pilar = crear("Part", {Anchored = true, CanCollide = false, Size = Vector3.new(2, 60, 2),
+	Color = MANGO, Material = Enum.Material.Neon, Transparency = 1}, workspace)
+
+local function recibir(nuevo)
+	S = nuevo
+	lDinero.Text = "$" .. S.dinero
+	lNivel.Text = "Nivel " .. S.nivel
+	barraXP.Size = UDim2.new(S.progreso, 0, 1, 0)
+	if S.meta then
+		meta = {pos = S.meta.pos, texto = S.meta.texto, trabajo = true}
+	elseif meta and meta.trabajo then
+		meta = nil
+	end
+	if abierto ~= "Mapa" then pintar() end
+end
+
+aviso.OnClientEvent:Connect(function(tipo, valor)
+	if tipo == "mensaje" then
+		avisar(valor)
+	elseif tipo == "estado" then
+		recibir(valor)
+	elseif tipo == "tienda" and S then
+		abierto = nil
+		abrir("Tienda")
+	end
+end)
+
+RunService.RenderStepped:Connect(function()
+	local c = jugador.Character
+	local h = c and c:FindFirstChildOfClass("Humanoid")
+	local r = c and c:FindFirstChild("HumanoidRootPart")
+	if h then
+		barraVida.Size = UDim2.new(math.max(0, math.min(1, h.Health / h.MaxHealth)), 0, 1, 0)
+	end
+	if puntoJugador and r then
+		puntoJugador.Position = UDim2.new((r.Position.X + 150) / 300, 0, (r.Position.Z + 150) / 300, 0)
+	end
+	barra.Visible = meta ~= nil
+	pilar.Transparency = meta and 0.55 or 1
+	if meta and r then
+		local d = Vector3.new(meta.pos.X - r.Position.X, 0, meta.pos.Z - r.Position.Z).Magnitude
+		pilar.Position = Vector3.new(meta.pos.X, 34, meta.pos.Z)
+		lMeta.Text = meta.texto .. "  a " .. math.floor(d) .. " m"
+		bMeta.Text = meta.trabajo and "Cancelar" or "Quitar"
+		if d < 8 and not meta.trabajo then meta = nil end
+	end
+end)
+
+lanzar(function()
+	local inicial = pedir:InvokeServer("estado")
+	if inicial then recibir(inicial) end
+end)
+]]></ProtectedString></Properties></Item>
+</Item>
+</Item>
+</roblox>
