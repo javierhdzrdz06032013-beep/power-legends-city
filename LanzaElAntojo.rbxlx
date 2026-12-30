@@ -1,0 +1,389 @@
+<roblox version="4"><Item class="ServerScriptService" referent="R3"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="R1"><Properties><string name="Name">Modelos</string><ProtectedString name="Source"><![CDATA[-- Script en ServerScriptService. Nombre: Modelos
+local carpeta = Instance.new("Folder")
+carpeta.Name = "Brainrots"
+carpeta.Parent = game:GetService("ServerStorage")
+local C = Color3.fromRGB
+local NEON = Enum.Material.Neon
+
+-- forma: "K" bloque, "B" bola/óvalo, "C" cilindro vertical
+local function pieza(m, forma, sx, sy, sz, x, y, z, color, mat)
+	local p = Instance.new("Part")
+	p.Anchored, p.CanCollide, p.Color = true, false, color
+	p.Material = mat or Enum.Material.SmoothPlastic
+	local cf = CFrame.new(x, y, z)
+	if forma == "C" then
+		p.Shape = Enum.PartType.Cylinder
+		p.Size = Vector3.new(sy, sx, sz)
+		cf *= CFrame.Angles(0, 0, math.rad(90))
+	else
+		p.Size = Vector3.new(sx, sy, sz)
+		if forma == "B" then
+			Instance.new("SpecialMesh", p).MeshType = Enum.MeshType.Sphere
+		end
+	end
+	p.CFrame = cf
+	p.Parent = m
+	return p
+end
+
+-- extras: {forma, ancho, alto, fondo, x, alturaSobreCabeza, z, color, material}
+local function brainrot(nombre, zona, ingreso, forma, w, h, d, color, extras)
+	local m = Instance.new("Model")
+	m.Name = nombre
+	local raiz = pieza(m, "K", 1, 0.2, 1, 0, 0.1, 0, color)
+	raiz.Transparency = 1
+	m.PrimaryPart = raiz
+	local cy, arriba = 1.4 + h/2, 1.4 + h
+	pieza(m, forma, w, h, d, 0, cy, 0, color)
+	local frente = forma == "K" and -d/2 or -d*0.45
+	for _, l in {-1, 1} do
+		pieza(m, "C", 0.45, 1.6, 0.45, l*w*0.22, 1, 0, C(60,60,60))
+		pieza(m, "B", 0.9, 0.6, 1.5, l*w*0.22, 0.3, -0.3, C(235,60,60))
+		pieza(m, "B", 0.9, 0.9, 0.4, l*w*0.18, cy + h*0.15, frente - 0.1, C(255,255,255))
+		pieza(m, "B", 0.4, 0.4, 0.2, l*w*0.18, cy + h*0.15, frente - 0.32, C(10,10,10))
+	end
+	for _, e in extras do
+		pieza(m, e[1], e[2], e[3], e[4], e[5], arriba + e[6], e[7], e[8], e[9])
+	end
+	local bb = Instance.new("BillboardGui", raiz)
+	bb.Size = UDim2.fromScale(9, 2.4)
+	bb.StudsOffset = Vector3.new(0, arriba + 3, 0)
+	bb.MaxDistance = 90
+	local t = Instance.new("TextLabel", bb)
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.TextScaled = true
+	t.Font = Enum.Font.FredokaOne
+	t.TextColor3 = C(255,255,255)
+	t.TextStrokeTransparency = 0
+	t.Text = nombre .. "\n$" .. ingreso .. "/s"
+	m:SetAttribute("Zona", zona)
+	m:SetAttribute("Ingreso", ingreso)
+	m.Parent = carpeta
+end
+
+-- Zona 1: Playa de Gelatina
+brainrot("Aguacatini Patinetini", 1, 2, "B", 3,4,2.5, C(110,160,60), {
+	{"B",1.4,1.4,0.6, 0,-2.8,-1.1, C(120,75,40)}, {"K",4,0.3,2, 0,-5.3,0, C(40,120,255)}})
+brainrot("Patito Bocinini", 1, 4, "B", 3.5,3,3, C(255,220,40), {
+	{"B",1.6,0.6,1.4, 0,-1.9,-1.8, C(255,130,0)}, {"C",2,1,2, -2.2,-1.5,0, C(30,30,30)}, {"C",2,1,2, 2.2,-1.5,0, C(30,30,30)}})
+brainrot("Gelatino Bigotini", 1, 8, "C", 3.5,3,3.5, C(255,90,160), {
+	{"K",2.4,0.4,0.3, 0,-2,-1.8, C(50,25,10)}, {"C",2,2,2, 0,1,0, C(20,20,20)}, {"C",3,0.3,3, 0,0.1,0, C(20,20,20)}})
+
+-- Zona 2: Desierto de Nachos
+brainrot("Nopalini Bailarini", 2, 20, "B", 3,4.5,2, C(50,150,70), {
+	{"B",1.6,2.4,1, -2,-1.5,0, C(50,150,70)}, {"B",1.6,2.4,1, 2,-1.5,0, C(50,150,70)}, {"B",1,1,1, 0,0.3,0, C(255,60,150)}, {"C",4.5,0.6,4.5, 0,-3.6,0, C(255,80,200)}})
+brainrot("Camelini Nachini", 2, 35, "K", 3.5,3,4, C(230,170,70), {
+	{"B",2,2,2, 0,0.4,1, C(255,200,40)}, {"K",2,1,1.5, 0,-2,-2.6, C(200,140,60)}, {"K",0.6,1.2,0.6, -1.2,0.6,-1, C(200,140,60)}, {"K",0.6,1.2,0.6, 1.2,0.6,-1, C(200,140,60)}})
+brainrot("Cactusaurio Sombrerini", 2, 60, "B", 3.5,3.5,3.5, C(90,190,110), {
+	{"C",6,0.4,6, 0,0,0, C(220,180,90)}, {"C",2.4,2,2.4, 0,1,0, C(220,180,90)}, {"B",1.2,1.2,4, 0,-2.6,3, C(90,190,110)}})
+
+-- Zona 3: Volcán de Salsa
+brainrot("Chilini Bomberini", 3, 150, "B", 2.8,5,2.8, C(220,30,30), {
+	{"C",3,1,3, 0,-0.3,0, C(255,200,0)}, {"C",0.8,1.4,0.8, 0,0.8,0, C(40,140,40)}, {"C",1.2,3,1.2, 0,-3,1.8, C(150,150,160), Enum.Material.Metal}})
+brainrot("Tortugini Molcajetini", 3, 260, "B", 3.5,3,3.5, C(80,160,80), {
+	{"C",5,2,5, 0,-1.8,1.2, C(70,70,75), Enum.Material.Slate}, {"B",4,0.8,4, 0,-0.8,1.2, C(150,200,50)}, {"C",0.8,2.5,0.8, 1,0.2,1.2, C(90,90,95)}})
+brainrot("Dragoncini Salsini", 3, 450, "B", 4,4,3.5, C(170,20,40), {
+	{"K",3,2.5,0.3, -3,-1.5,0.5, C(255,120,0), NEON}, {"K",3,2.5,0.3, 3,-1.5,0.5, C(255,120,0), NEON}, {"K",0.5,1.5,0.5, -1,0.4,0, C(255,230,180)}, {"K",0.5,1.5,0.5, 1,0.4,0, C(255,230,180)}})
+
+-- Zona 4: Luna de Queso
+brainrot("Vaquini Astronautini", 4, 1200, "K", 3.5,3.5,3.5, C(245,245,245), {
+	{"B",5,4.5,5, 0,-1.6,0, C(150,220,255), Enum.Material.ForceField}, {"B",2,1.2,1, 0,-2.6,-1.8, C(255,160,180)}, {"B",1.5,1.5,0.3, 1,-0.8,-1.7, C(25,25,25)}, {"K",2,2.5,1.2, 0,-2,2.4, C(160,160,170), Enum.Material.Metal}})
+brainrot("Quesopulpo DJini", 4, 2500, "B", 4.5,4,4.5, C(255,205,60), {
+	{"C",5.5,0.5,5.5, 0,0.2,0, C(0,255,220), NEON}, {"B",1.2,4,1.2, -3,-3,0, C(255,205,60)}, {"B",1.2,4,1.2, 3,-3,0, C(255,205,60)}, {"C",2.5,0.3,2.5, 0,-3.5,-2.8, C(25,25,25)}})
+brainrot("Ratoncini Cohetini", 4, 6000, "C", 3,5,3, C(175,170,190), {
+	{"B",2.4,2.4,0.4, -1.8,0.6,0, C(255,150,180)}, {"B",2.4,2.4,0.4, 1.8,0.6,0, C(255,150,180)}, {"C",2,3,2, 0,-3,2.4, C(230,50,50)}, {"B",1.6,2.5,1.6, 0,-5.2,2.4, C(255,150,0), NEON}})
+
+carpeta:SetAttribute("Listo", true)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="R2"><Properties><string name="Name">Juego</string><ProtectedString name="Source"><![CDATA[-- Script en ServerScriptService. Nombre: Juego
+local Players = game:GetService("Players")
+local modelos = game:GetService("ServerStorage"):WaitForChild("Brainrots")
+while not modelos:GetAttribute("Listo") do task.wait() end
+local C = Color3.fromRGB
+local SUELO = 1
+
+local COMIDAS = {
+	{n="Paleta de hielo", precio=0, alcance=0, suerte=1, color=C(90,200,255)},
+	{n="Elote loco", precio=500, alcance=30, suerte=2, color=C(255,215,50)},
+	{n="Torta gigante", precio=5000, alcance=80, suerte=4, color=C(200,130,60)},
+	{n="Pastel galáctico", precio=40000, alcance=160, suerte=8, color=C(190,90,255)},
+}
+
+local remotos = Instance.new("Folder")
+remotos.Name = "Remotos"
+local function remoto(n)
+	local r = Instance.new("RemoteEvent", remotos)
+	r.Name = n
+	return r
+end
+local evLanzar, evComprar, evAviso = remoto("Lanzar"), remoto("Comprar"), remoto("Aviso")
+remotos.Parent = game:GetService("ReplicatedStorage")
+
+-- ===== MAPA =====
+local function bloque(size, pos, color, mat, clase)
+	local p = Instance.new(clase or "Part")
+	p.Anchored, p.Size, p.Position, p.Color = true, size, pos, color
+	p.Material = mat or Enum.Material.SmoothPlastic
+	p.Parent = workspace
+	return p
+end
+local function letrero(parte, texto, alto)
+	local bb = Instance.new("BillboardGui", parte)
+	bb.Size, bb.StudsOffset, bb.MaxDistance = UDim2.fromScale(20,4), Vector3.new(0,alto,0), 300
+	local t = Instance.new("TextLabel", bb)
+	t.Size, t.BackgroundTransparency, t.TextScaled = UDim2.fromScale(1,1), 1, true
+	t.Font, t.TextColor3, t.TextStrokeTransparency = Enum.Font.FredokaOne, C(255,255,255), 0
+	t.Text = texto
+	return t
+end
+
+bloque(Vector3.new(260,2,130), Vector3.new(0,0,65), C(90,70,130))
+bloque(Vector3.new(120,0.4,2), Vector3.new(0,SUELO,0), C(255,255,255), Enum.Material.Neon)
+bloque(Vector3.new(12,1,12), Vector3.new(0,1.5,30), C(120,255,200), nil, "SpawnLocation")
+
+local ZONAS = {
+	{"Playa de Gelatina", C(255,170,200), C(80,230,230), Enum.PartType.Ball},
+	{"Desierto de Nachos", C(235,200,110), C(255,170,0), Enum.PartType.Block},
+	{"Volcán de Salsa", C(70,35,35), C(255,70,0), Enum.PartType.Cylinder},
+	{"Luna de Queso", C(245,225,140), C(200,170,80), Enum.PartType.Ball},
+}
+for i, z in ZONAS do
+	local centro = -(i-1)*80 - 40
+	bloque(Vector3.new(120,2,80), Vector3.new(0,0,centro), z[2])
+	for k = 0, 7 do
+		local lado = k % 2 == 0 and -1 or 1
+		local t = math.random(4,10)
+		local d = bloque(Vector3.one*t, Vector3.new(lado*math.random(52,58), SUELO+t/2, centro-32+k*9), z[3], i == 3 and Enum.Material.Neon or nil)
+		d.Shape = z[4]
+	end
+	local poste = bloque(Vector3.new(2,12,2), Vector3.new(-62,7,centro), z[3])
+	letrero(poste, z[1], 10)
+end
+
+local pad = bloque(Vector3.new(18,1,18), Vector3.new(-90,1.5,30), C(255,80,170), Enum.Material.Neon)
+letrero(pad, "TRAMPOLÍN: párate para ganar Fuerza", 8)
+
+local parcelas = {}
+for i = 1, 5 do
+	local pos = Vector3.new((i-3)*46, SUELO, 90)
+	bloque(Vector3.new(40,0.4,34), pos, C(140,110,200))
+	local cartel = bloque(Vector3.new(2,6,2), pos + Vector3.new(0,3,19), C(255,255,255))
+	parcelas[i] = {pos=pos, texto=letrero(cartel, "Libre", 5)}
+end
+
+-- ===== JUGADORES =====
+local datos = {}
+local store
+pcall(function() store = game:GetService("DataStoreService"):GetDataStore("Antojo_v1") end)
+
+local function siguiente(p)
+	local c = COMIDAS[p:GetAttribute("Comida") + 1]
+	p:SetAttribute("Siguiente", c and (c.n .. " $" .. c.precio) or "")
+	p:SetAttribute("NombreComida", COMIDAS[p:GetAttribute("Comida")].n)
+end
+
+local function colocar(p, nombre)
+	local d = datos[p]
+	local nuevo = modelos[nombre]:Clone()
+	local valor = nuevo:GetAttribute("Ingreso")
+	local slot, peor
+	for i = 1, 8 do
+		local m = d.slots[i]
+		if not m then slot = i break end
+		if not peor or m:GetAttribute("Ingreso") < d.slots[peor]:GetAttribute("Ingreso") then peor = i end
+	end
+	if not slot then
+		local viejo = d.slots[peor]:GetAttribute("Ingreso")
+		d.dinero.Value += math.min(viejo, valor) * 30
+		evAviso:FireClient(p, "Base llena: vendiste el más débil")
+		if viejo >= valor then nuevo:Destroy() return end
+		d.slots[peor]:Destroy()
+		slot = peor
+	end
+	d.slots[slot] = nuevo
+	nuevo:PivotTo(CFrame.new(d.parcela.pos + Vector3.new(((slot-1)%4 - 1.5)*9, 0.3, slot <= 4 and -8 or 8)))
+	nuevo.Parent = workspace
+end
+
+local function guardar(p)
+	local d = datos[p]
+	if not (d and d.puedeGuardar) then return end
+	local lista = {}
+	for _, m in d.slots do table.insert(lista, m.Name) end
+	pcall(function()
+		store:SetAsync("u"..p.UserId, {d=d.dinero.Value, f=p:GetAttribute("Fuerza"), c=p:GetAttribute("Comida"), b=lista})
+	end)
+end
+
+local function entrar(p)
+	local parcela
+	for _, x in parcelas do
+		if not x.duenio then parcela = x break end
+	end
+	if not parcela then p:Kick("Servidor lleno (máximo 5)") return end
+	parcela.duenio = p
+	parcela.texto.Text = "Base de " .. p.DisplayName
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local dinero = Instance.new("IntValue", ls)
+	dinero.Name = "Dinero"
+	ls.Parent = p
+	local ok, guardado = pcall(function() return store:GetAsync("u"..p.UserId) end)
+	if not p.Parent then parcela.duenio = nil return end
+	local g = ok and guardado or {}
+	dinero.Value = g.d or 0
+	p:SetAttribute("Fuerza", g.f or 10)
+	p:SetAttribute("Comida", g.c or 1)
+	siguiente(p)
+	datos[p] = {parcela=parcela, dinero=dinero, slots={}, puedeGuardar=ok}
+	for _, n in g.b or {} do
+		if modelos:FindFirstChild(n) then colocar(p, n) end
+	end
+end
+Players.PlayerAdded:Connect(entrar)
+for _, p in Players:GetPlayers() do task.spawn(entrar, p) end
+
+Players.PlayerRemoving:Connect(function(p)
+	guardar(p)
+	local d = datos[p]
+	datos[p] = nil
+	if d then
+		for _, m in d.slots do m:Destroy() end
+		d.parcela.duenio, d.parcela.texto.Text = nil, "Libre"
+	end
+end)
+game:BindToClose(function()
+	for p in datos do guardar(p) end
+end)
+
+-- ===== LANZAR =====
+local function elegir(zona, suerte)
+	local op = {}
+	for _, m in modelos:GetChildren() do
+		if m:GetAttribute("Zona") == zona then table.insert(op, m) end
+	end
+	table.sort(op, function(a, b) return a:GetAttribute("Ingreso") < b:GetAttribute("Ingreso") end)
+	local pesos = {60, 25*math.sqrt(suerte), 6*suerte}
+	local r = math.random() * (pesos[1] + pesos[2] + pesos[3])
+	for i, m in op do
+		r -= pesos[i]
+		if r <= 0 then return m end
+	end
+	return op[1]
+end
+
+evLanzar.OnServerEvent:Connect(function(p)
+	local d = datos[p]
+	local hrp = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+	if not d or d.ocupado or not hrp then return end
+	d.ocupado = true
+	local comida = COMIDAS[p:GetAttribute("Comida")]
+	local dist = math.min(20 + p:GetAttribute("Fuerza") + comida.alcance + math.random(0,20), 315)
+	local origen = hrp.Position
+	local destino = Vector3.new(math.clamp(origen.X, -45, 45), SUELO, -dist)
+	local bola = bloque(Vector3.one*3, origen, comida.color)
+	bola.Shape, bola.CanCollide = Enum.PartType.Ball, false
+	for i = 1, 30 do
+		local t = i/30
+		bola.Position = origen:Lerp(destino, t) + Vector3.new(0, math.sin(t*math.pi)*35 + 1.5*t, 0)
+		task.wait(0.04)
+	end
+	local elegido = elegir(math.clamp(math.ceil(dist/80), 1, 4), comida.suerte)
+	local m = elegido:Clone()
+	m.Parent = workspace
+	evAviso:FireClient(p, "¡Atrajiste a " .. m.Name .. "! (" .. math.floor(dist) .. " m)")
+	task.wait(0.8)
+	bola:Destroy()
+	local meta = d.parcela.pos + Vector3.new(0, 0.3, -20)
+	for i = 1, 80 do
+		local t = i/80
+		local pos = destino:Lerp(meta, t)
+		m:PivotTo(CFrame.lookAt(pos, Vector3.new(meta.X, pos.Y, meta.Z)) + Vector3.new(0, math.abs(math.sin(i*0.5))*2, 0))
+		task.wait(0.04)
+	end
+	m:Destroy()
+	if datos[p] then
+		colocar(p, elegido.Name)
+		d.ocupado = false
+	end
+end)
+
+evComprar.OnServerEvent:Connect(function(p)
+	local d = datos[p]
+	if not d then return end
+	local n = p:GetAttribute("Comida") + 1
+	local c = COMIDAS[n]
+	if c and d.dinero.Value >= c.precio then
+		d.dinero.Value -= c.precio
+		p:SetAttribute("Comida", n)
+		siguiente(p)
+		evAviso:FireClient(p, "¡Nueva comida: " .. c.n .. "!")
+	elseif c then
+		evAviso:FireClient(p, "Te falta dinero")
+	end
+end)
+
+-- Ingresos y entrenamiento
+local tic = 0
+while task.wait(0.5) do
+	tic += 1
+	for p, d in datos do
+		local hrp = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+		if hrp and (hrp.Position - pad.Position).Magnitude < 11 then
+			p:SetAttribute("Fuerza", math.min(p:GetAttribute("Fuerza") + 1, 300))
+		end
+		if tic % 2 == 0 then
+			for _, m in d.slots do d.dinero.Value += m:GetAttribute("Ingreso") end
+		end
+	end
+end
+]]></ProtectedString></Properties></Item></Item><Item class="StarterPlayer" referent="R6"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="R5"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="R4"><Properties><string name="Name">Cliente</string><ProtectedString name="Source"><![CDATA[-- LocalScript en StarterPlayer > StarterPlayerScripts. Nombre: Cliente
+local p = game:GetService("Players").LocalPlayer
+local R = game:GetService("ReplicatedStorage"):WaitForChild("Remotos")
+local C = Color3.fromRGB
+
+local gui = Instance.new("ScreenGui")
+gui.ResetOnSpawn = false
+gui.Parent = p:WaitForChild("PlayerGui")
+
+local function crear(clase, y, ancho, alto, color)
+	local e = Instance.new(clase, gui)
+	e.AnchorPoint = Vector2.new(0.5, 0.5)
+	e.Position = UDim2.fromScale(0.5, y)
+	e.Size = UDim2.fromScale(ancho, alto)
+	e.BackgroundColor3 = color
+	e.TextColor3 = C(255,255,255)
+	e.TextScaled = true
+	e.Font = Enum.Font.FredokaOne
+	Instance.new("UICorner", e)
+	return e
+end
+
+local info = crear("TextLabel", 0.1, 0.55, 0.07, C(50,35,80))
+local aviso = crear("TextLabel", 0.2, 0.6, 0.06, C(0,0,0))
+aviso.Visible = false
+local comprar = crear("TextButton", 0.72, 0.4, 0.07, C(255,150,30))
+local lanzar = crear("TextButton", 0.84, 0.3, 0.12, C(40,200,90))
+lanzar.Text = "¡LANZAR!"
+
+lanzar.Activated:Connect(function() R.Lanzar:FireServer() end)
+comprar.Activated:Connect(function() R.Comprar:FireServer() end)
+
+local turno = 0
+R.Aviso.OnClientEvent:Connect(function(texto)
+	turno += 1
+	local mio = turno
+	aviso.Text, aviso.Visible = texto, true
+	task.wait(3)
+	if mio == turno then aviso.Visible = false end
+end)
+
+local function actualizar()
+	info.Text = "Fuerza: " .. (p:GetAttribute("Fuerza") or 0) .. "  |  " .. (p:GetAttribute("NombreComida") or "")
+	local s = p:GetAttribute("Siguiente") or ""
+	comprar.Visible = s ~= ""
+	comprar.Text = "Comprar " .. s
+end
+p.AttributeChanged:Connect(actualizar)
+actualizar()
+]]></ProtectedString></Properties></Item></Item></Item></roblox>
