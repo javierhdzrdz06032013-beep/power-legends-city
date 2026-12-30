@@ -1,0 +1,2070 @@
+<roblox version="4"><Item class="Workspace" referent="RBX2"><Properties><string name="Name">Workspace</string><bool name="StreamingEnabled">false</bool></Properties><Item class="Terrain" referent="RBX1"><Properties><string name="Name">Terrain</string><bool name="Decoration">true</bool></Properties></Item></Item><Item class="Lighting" referent="RBX3"><Properties><string name="Name">Lighting</string><token name="Technology">4</token></Properties></Item><Item class="ServerScriptService" referent="RBX6"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="ModuleScript" referent="RBX4"><Properties><string name="Name">Tablero_1_Mapa</string><ProtectedString name="Source"><![CDATA[-- Tablero_1_Mapa  (ModuleScript dentro de ServerScriptService)
+-- Genera la isla: playa, mar, selva, rio, volcan, casillas, campamento y templo.
+
+local Lighting = game:GetService("Lighting")
+local ServerStorage = game:GetService("ServerStorage")
+local Workspace = game:GetService("Workspace")
+local Terrain = Workspace.Terrain
+
+local Mapa = {}
+
+local RADIO_ISLA = 400
+local NIVEL_SUELO = 10
+local NUM_CASILLAS = 20
+local RADIO_CLARO = 44
+local VOLCAN_RADIO = 145
+local VOLCAN_ALTO = 120
+
+Mapa.TIPOS = {
+	"inicio", "estampida", "aranas", "tesoro", "inundacion", "volcan", "cambio", "estampida", "rayos", "tesoro",
+	"aranas", "inundacion", "cambio", "volcan", "estampida", "tesoro", "rayos", "aranas", "cambio", "final",
+}
+Mapa.ICONOS = {
+	inicio = "🏕️", estampida = "🦏", aranas = "🕷️", inundacion = "🌊", volcan = "🌋",
+	rayos = "⚡", cambio = "🔄", tesoro = "💎", final = "🏛️",
+}
+
+local azar = Random.new(7)
+local casillas: { Vector3 } = {}
+local camino: { Vector3 } = {}
+local anguloRio = 0
+local centroTemplo = Vector3.zero
+
+local function lerp(a: number, b: number, t: number): number
+	return a + (b - a) * t
+end
+
+local function suave(t: number): number
+	t = math.clamp(t, 0, 1)
+	return t * t * (3 - 2 * t)
+end
+
+local function plano(a: Vector3, x: number, z: number): number
+	local dx, dz = a.X - x, a.Z - z
+	return math.sqrt(dx * dx + dz * dz)
+end
+
+local function puntoEspiral(t: number): Vector3
+	local r = lerp(330, 190, t)
+	local a = t * math.pi * 2 * 1.22 + math.rad(90)
+	return Vector3.new(math.cos(a) * r, NIVEL_SUELO, math.sin(a) * r)
+end
+
+local function distRio(x: number, z: number): number
+	local c, s = math.cos(anguloRio), math.sin(anguloRio)
+	local u = x * c + z * s
+	if u < 125 then
+		return 1000
+	end
+	local v = -x * s + z * c
+	return math.abs(v - math.sin(u / 38) * 9)
+end
+
+local function distCamino(x: number, z: number): number
+	local mejor = 1000
+	for i = 1, #camino - 1 do
+		local a, b = camino[i], camino[i + 1]
+		local abx, abz = b.X - a.X, b.Z - a.Z
+		local t = math.clamp(((x - a.X) * abx + (z - a.Z) * abz) / (abx * abx + abz * abz), 0, 1)
+		local dx, dz = x - (a.X + abx * t), z - (a.Z + abz * t)
+		local d = math.sqrt(dx * dx + dz * dz)
+		if d < mejor then
+			mejor = d
+		end
+	end
+	return mejor
+end
+
+local function distCasilla(x: number, z: number): number
+	local mejor = 1000
+	for _, c in casillas do
+		mejor = math.min(mejor, plano(c, x, z))
+	end
+	return mejor
+end
+
+local function prepararRuta()
+	for i = 1, NUM_CASILLAS do
+		casillas[i] = puntoEspiral((i - 1) / (NUM_CASILLAS - 1))
+	end
+	for i = 0, 60 do
+		camino[i + 1] = puntoEspiral(i / 60)
+	end
+	local haciaCentro = -casillas[NUM_CASILLAS].Unit
+	centroTemplo = casillas[NUM_CASILLAS] + Vector3.new(haciaCentro.X, 0, haciaCentro.Z) * 64
+
+	-- El rio pasa por donde quede mas lejos de las casillas
+	local mejorDist = -1
+	for grados = 0, 357, 3 do
+		local a = math.rad(grados)
+		local minimo = 1000
+		for r = 140, 420, 10 do
+			local p = Vector3.new(math.cos(a) * r, 0, math.sin(a) * r)
+			minimo = math.min(minimo, distCasilla(p.X, p.Z), plano(centroTemplo, p.X, p.Z))
+		end
+		if minimo > mejorDist then
+			mejorDist = minimo
+			anguloRio = a
+		end
+	end
+end
+
+local function altura(x: number, z: number): (number, Enum.Material)
+	local d = math.sqrt(x * x + z * z)
+	local ang = math.atan2(z, x)
+	local orilla = RADIO_ISLA + math.noise(math.cos(ang) * 2.3, math.sin(ang) * 2.3, 0.5) * 40
+	if d > orilla + 30 then
+		return -18, Enum.Material.Sand
+	end
+
+	local h = NIVEL_SUELO + math.noise(x / 90, z / 90, 1.7) * 14 + math.noise(x / 32, z / 32, 4.2) * 5
+	h = math.max(h, 6)
+	local mat = Enum.Material.Grass
+	if math.noise(x / 55, z / 55, 9.1) > 0.1 then
+		mat = Enum.Material.LeafyGrass
+	end
+
+	if d < VOLCAN_RADIO then
+		local t = 1 - d / VOLCAN_RADIO
+		local crestas = math.abs(math.noise(ang * 5, d / 45, 3.3)) * 18
+		h += VOLCAN_ALTO * t ^ 1.6 + crestas * t
+		if t > 0.1 then
+			mat = Enum.Material.Rock
+		end
+		if t > 0.42 then
+			mat = Enum.Material.Basalt
+		end
+		if d < 30 then
+			local borde = NIVEL_SUELO + VOLCAN_ALTO * (1 - 30 / VOLCAN_RADIO) ^ 1.6 + 6
+			h = borde - (1 - (d / 30) ^ 2) * 24
+			mat = Enum.Material.CrackedLava
+		end
+	end
+
+	h = lerp(-18, h, suave((orilla + 30 - d) / 70))
+	if h < 5 then
+		mat = Enum.Material.Sand
+	end
+
+	local dr = distRio(x, z)
+	if dr < 22 then
+		local k = suave((22 - dr) / 14)
+		h = lerp(h, math.min(h, -7), k)
+		if k > 0.15 then
+			mat = if h < 2 then Enum.Material.Mud else Enum.Material.Ground
+		end
+	end
+
+	local dc = math.min(distCasilla(x, z), plano(centroTemplo, x, z) + 12)
+	if dc < RADIO_CLARO + 18 then
+		h = lerp(h, NIVEL_SUELO, suave((RADIO_CLARO + 18 - dc) / 18))
+		if dc < RADIO_CLARO then
+			mat = if math.noise(x / 14, z / 14, 2.2) > 0.05 then Enum.Material.Ground else Enum.Material.Grass
+		end
+	elseif dr >= 14 then
+		local dp = distCamino(x, z)
+		if dp < 18 then
+			h = lerp(h, NIVEL_SUELO, suave((18 - dp) / 12))
+			if dp < 6 then
+				mat = Enum.Material.Ground
+			end
+		end
+	end
+
+	return h, mat
+end
+
+local function generarTerreno()
+	Terrain:Clear()
+	local PASO, Y0, Y1 = 64, -24, 144
+	local ny = (Y1 - Y0) / 4
+	for x0 = -448, 448 - PASO, PASO do
+		for z0 = -448, 448 - PASO, PASO do
+			local alturas, mats = {}, {}
+			for i = 1, 16 do
+				alturas[i], mats[i] = {}, {}
+				for k = 1, 16 do
+					alturas[i][k], mats[i][k] = altura(x0 + i * 4 - 2, z0 + k * 4 - 2)
+				end
+			end
+			local materiales, ocupacion = {}, {}
+			for i = 1, 16 do
+				materiales[i], ocupacion[i] = {}, {}
+				for j = 1, ny do
+					materiales[i][j], ocupacion[i][j] = {}, {}
+					local y = Y0 + j * 4 - 2
+					for k = 1, 16 do
+						local h = alturas[i][k]
+						local occ = math.clamp((h - (y - 2)) / 4, 0, 1)
+						local m = Enum.Material.Air
+						if occ > 0 then
+							m = if y > h - 8 then mats[i][k] else Enum.Material.Rock
+						elseif y < 0 then
+							m, occ = Enum.Material.Water, 1
+						end
+						materiales[i][j][k] = m
+						ocupacion[i][j][k] = occ
+					end
+				end
+			end
+			local region = Region3.new(Vector3.new(x0, Y0, z0), Vector3.new(x0 + PASO, Y1, z0 + PASO))
+			Terrain:WriteVoxels(region, 4, materiales, ocupacion)
+		end
+		task.wait()
+	end
+
+	Terrain:SetMaterialColor(Enum.Material.Grass, Color3.fromRGB(72, 112, 48))
+	Terrain:SetMaterialColor(Enum.Material.LeafyGrass, Color3.fromRGB(52, 92, 40))
+	Terrain:SetMaterialColor(Enum.Material.Sand, Color3.fromRGB(214, 190, 142))
+	Terrain:SetMaterialColor(Enum.Material.Ground, Color3.fromRGB(112, 86, 58))
+	Terrain:SetMaterialColor(Enum.Material.Rock, Color3.fromRGB(100, 96, 92))
+	Terrain:SetMaterialColor(Enum.Material.Basalt, Color3.fromRGB(48, 42, 42))
+	Terrain.WaterColor = Color3.fromRGB(22, 112, 130)
+	Terrain.WaterTransparency = 0.35
+	Terrain.WaterReflectance = 0.6
+	Terrain.WaterWaveSize = 0.15
+	Terrain.WaterWaveSpeed = 12
+end
+
+local function iluminacion()
+	for _, hijo in Lighting:GetChildren() do
+		if hijo:IsA("PostEffect") or hijo:IsA("Atmosphere") or hijo:IsA("Sky") then
+			hijo:Destroy()
+		end
+	end
+	Lighting.ClockTime = 16.4
+	Lighting.GeographicLatitude = 18
+	Lighting.Brightness = 2.6
+	Lighting.Ambient = Color3.fromRGB(60, 66, 72)
+	Lighting.OutdoorAmbient = Color3.fromRGB(120, 124, 130)
+	Lighting.EnvironmentDiffuseScale = 1
+	Lighting.EnvironmentSpecularScale = 1
+	Lighting.GlobalShadows = true
+	Lighting.ShadowSoftness = 0.15
+
+	local atm = Instance.new("Atmosphere")
+	atm.Density = 0.3
+	atm.Offset = 0.2
+	atm.Color = Color3.fromRGB(199, 190, 170)
+	atm.Decay = Color3.fromRGB(105, 120, 135)
+	atm.Glare = 0.4
+	atm.Haze = 1.6
+	atm.Parent = Lighting
+
+	local color = Instance.new("ColorCorrectionEffect")
+	color.Contrast = 0.12
+	color.Saturation = 0.1
+	color.TintColor = Color3.fromRGB(255, 244, 228)
+	color.Parent = Lighting
+
+	local brillo = Instance.new("BloomEffect")
+	brillo.Intensity = 0.5
+	brillo.Size = 24
+	brillo.Threshold = 1.4
+	brillo.Parent = Lighting
+
+	local rayos = Instance.new("SunRaysEffect")
+	rayos.Intensity = 0.08
+	rayos.Spread = 0.7
+	rayos.Parent = Lighting
+
+	local viejas = Terrain:FindFirstChildOfClass("Clouds")
+	if viejas then
+		viejas:Destroy()
+	end
+	local nubes = Instance.new("Clouds")
+	nubes.Cover = 0.55
+	nubes.Density = 0.6
+	nubes.Parent = Terrain
+end
+
+----------------------------------------------------------------- piezas
+local function parte(props: { [string]: any }, padre: Instance): Part
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	for k, v in props do
+		(p :: any)[k] = v
+	end
+	p.Parent = padre
+	return p
+end
+Mapa.parte = parte
+
+-- Barra redonda entre dos puntos
+local function tronco(a: Vector3, b: Vector3, grosor: number, color: Color3, material: Enum.Material, padre: Instance): Part
+	local largo = (b - a).Magnitude
+	return parte({
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(largo + grosor * 0.3, grosor, grosor),
+		CFrame = CFrame.lookAt((a + b) / 2, b) * CFrame.Angles(0, math.rad(90), 0),
+		Color = color,
+		Material = material,
+	}, padre)
+end
+
+local function hoja(cf: CFrame, largo: number, ancho: number, color: Color3, padre: Instance): Part
+	local p = parte({
+		Size = Vector3.new(ancho, 0.15, largo),
+		CFrame = cf,
+		Color = color,
+		Material = Enum.Material.Grass,
+		CanCollide = false,
+		CanTouch = false,
+		CanQuery = false,
+	}, padre)
+	local malla = Instance.new("SpecialMesh")
+	malla.MeshType = Enum.MeshType.Sphere
+	malla.Parent = p
+	return p
+end
+
+-- Usa tus propios modelos si los pones en ServerStorage > Modelos
+function Mapa.clonarModelo(nombre: string): Model?
+	local carpeta = ServerStorage:FindFirstChild("Modelos")
+	if not carpeta then
+		return nil
+	end
+	local lista = {}
+	for _, m in carpeta:GetChildren() do
+		if m:IsA("Model") and string.sub(string.lower(m.Name), 1, #nombre) == string.lower(nombre) then
+			table.insert(lista, m)
+		end
+	end
+	if #lista == 0 then
+		return nil
+	end
+	local copia = lista[azar:NextInteger(1, #lista)]:Clone()
+	-- se borran los scripts que traiga el modelo (muchos modelos gratis tienen virus)
+	for _, d in copia:GetDescendants() do
+		if d:IsA("LuaSourceContainer") then
+			d:Destroy()
+		elseif d:IsA("BasePart") then
+			d.Anchored = true
+		end
+	end
+	return copia
+end
+
+local function ponerModelo(nombre: string, punto: Vector3, padre: Instance): boolean
+	local m = Mapa.clonarModelo(nombre)
+	if not m then
+		return false
+	end
+	local cf, tam = m:GetBoundingBox()
+	local base = Vector3.new(cf.Position.X, cf.Position.Y - tam.Y / 2, cf.Position.Z)
+	m:PivotTo(m:GetPivot() + (punto - base))
+	m.Parent = padre
+	return true
+end
+
+local function palmera(base: Vector3, padre: Instance)
+	if ponerModelo("Palmera", base, padre) then
+		return
+	end
+	local modelo = Instance.new("Model")
+	modelo.Name = "Palmera"
+	modelo.Parent = padre
+	local giro = azar:NextNumber(0, math.pi * 2)
+	local inclinacion = Vector3.new(math.cos(giro), 0, math.sin(giro))
+	local alto = azar:NextNumber(20, 30)
+	local antes = base - Vector3.new(0, 1, 0)
+	for i = 1, 8 do
+		local t = i / 8
+		local ahora = base + Vector3.new(0, alto * t, 0) + inclinacion * (t * t * 7)
+		local color = if i % 2 == 0 then Color3.fromRGB(122, 92, 60) else Color3.fromRGB(105, 78, 50)
+		tronco(antes, ahora, 2.2 - t, color, Enum.Material.Wood, modelo)
+		antes = ahora
+	end
+	local punta = antes
+	for i = 1, 9 do
+		local a = i / 9 * math.pi * 2 + azar:NextNumber(-0.2, 0.2)
+		local dir = Vector3.new(math.cos(a), 0, math.sin(a))
+		local p0 = punta
+		local verde = Color3.fromRGB(46 + azar:NextInteger(0, 30), 110 + azar:NextInteger(0, 30), 40)
+		for s = 1, 4 do
+			local p1 = punta + dir * (s * 3.2) + Vector3.new(0, 2.6 * s - 0.9 * s * s, 0)
+			hoja(CFrame.lookAt((p0 + p1) / 2, p1), (p1 - p0).Magnitude * 1.5, 3.8 - s * 0.6, verde, modelo)
+			p0 = p1
+		end
+	end
+	for i = 1, 3 do
+		local a = i * 2.1
+		parte({
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 1.5,
+			Position = punta + Vector3.new(math.cos(a), -0.8, math.sin(a)),
+			Color = Color3.fromRGB(92, 68, 36),
+			Material = Enum.Material.Wood,
+		}, modelo)
+	end
+end
+
+local function arbol(base: Vector3, padre: Instance)
+	if ponerModelo("Arbol", base, padre) then
+		return
+	end
+	local modelo = Instance.new("Model")
+	modelo.Name = "Arbol"
+	modelo.Parent = padre
+	local alto = azar:NextNumber(16, 28)
+	local cafe = Color3.fromRGB(84, 62, 44)
+	local cima = base + Vector3.new(azar:NextNumber(-2, 2), alto, azar:NextNumber(-2, 2))
+	tronco(base - Vector3.new(0, 1, 0), cima, azar:NextNumber(2, 3.4), cafe, Enum.Material.Wood, modelo)
+	for i = 1, 4 do
+		local a = i * math.pi / 2 + azar:NextNumber(-0.4, 0.4)
+		tronco(base + Vector3.new(0, 3, 0), base + Vector3.new(math.cos(a) * 3.5, -1, math.sin(a) * 3.5), 1, cafe, Enum.Material.Wood, modelo)
+	end
+	local copas = { cima + Vector3.new(0, 3, 0) }
+	for i = 1, 4 do
+		local a = i * math.pi / 2 + azar:NextNumber(-0.5, 0.5)
+		local inicio = base:Lerp(cima, azar:NextNumber(0.6, 0.9))
+		local fin = inicio + Vector3.new(math.cos(a) * 8, azar:NextNumber(2, 6), math.sin(a) * 8)
+		tronco(inicio, fin, 0.9, cafe, Enum.Material.Wood, modelo)
+		table.insert(copas, fin)
+	end
+	for _, c in copas do
+		local tono = azar:NextInteger(0, 34)
+		for _ = 1, 9 do
+			local offset = Vector3.new(azar:NextNumber(-4, 4), azar:NextNumber(-2, 2.5), azar:NextNumber(-4, 4))
+			local cf = CFrame.new(c + offset)
+				* CFrame.Angles(azar:NextNumber(-0.5, 0.5), azar:NextNumber(0, 6.28), azar:NextNumber(-0.5, 0.5))
+			hoja(cf, azar:NextNumber(5, 7.5), azar:NextNumber(3.5, 5), Color3.fromRGB(34 + tono, 84 + tono, 32), modelo)
+		end
+	end
+end
+
+local function arbusto(base: Vector3, padre: Instance)
+	local tono = azar:NextInteger(0, 40)
+	for i = 1, 7 do
+		local a = i / 7 * math.pi * 2
+		local cf = CFrame.new(base + Vector3.new(0, 0.8, 0)) * CFrame.Angles(0, a, 0)
+			* CFrame.Angles(math.rad(azar:NextNumber(20, 55)), 0, 0) * CFrame.new(0, 0, -1.8)
+		hoja(cf, 4.2, 1.6, Color3.fromRGB(40 + tono, 100 + tono, 36), padre)
+	end
+	if azar:NextNumber() < 0.25 then
+		parte({
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 0.9,
+			Position = base + Vector3.new(0, 2.6, 0),
+			Color = if azar:NextNumber() < 0.5 then Color3.fromRGB(220, 60, 90) else Color3.fromRGB(245, 160, 40),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+		}, padre)
+	end
+end
+
+local function suelo(x: number, z: number): number?
+	local filtro = RaycastParams.new()
+	filtro.FilterType = Enum.RaycastFilterType.Include
+	filtro.FilterDescendantsInstances = { Terrain }
+	filtro.IgnoreWater = true
+	local golpe = Workspace:Raycast(Vector3.new(x, 300, z), Vector3.new(0, -400, 0), filtro)
+	return if golpe then golpe.Position.Y else nil
+end
+
+local function vegetacion(carpeta: Instance)
+	local function sembrar(cantidad: number, rMin: number, rMax: number, yMin: number, yMax: number, hacer: (Vector3, Instance) -> ())
+		local puestos, intentos = 0, 0
+		while puestos < cantidad and intentos < cantidad * 30 do
+			intentos += 1
+			local a = azar:NextNumber(0, math.pi * 2)
+			local r = azar:NextNumber(rMin, rMax)
+			local x, z = math.cos(a) * r, math.sin(a) * r
+			if distCasilla(x, z) > 54 and distCamino(x, z) > 11 and distRio(x, z) > 18 and plano(centroTemplo, x, z) > 40 then
+				local y = suelo(x, z)
+				if y and y >= yMin and y <= yMax then
+					hacer(Vector3.new(x, y, z), carpeta)
+					puestos += 1
+					if puestos % 20 == 0 then
+						task.wait()
+					end
+				end
+			end
+		end
+	end
+	sembrar(50, 340, 405, 1, 9, palmera)
+	sembrar(80, 140, 355, 6, 30, arbol)
+	sembrar(170, 130, 370, 5, 30, arbusto)
+
+	for _ = 1, 70 do
+		local a, r = azar:NextNumber(0, math.pi * 2), azar:NextNumber(60, 390)
+		local x, z = math.cos(a) * r, math.sin(a) * r
+		if distCasilla(x, z) > 52 and distCamino(x, z) > 12 then
+			local y = suelo(x, z)
+			if y and y > 0 and not ponerModelo("Roca", Vector3.new(x, y - 1, z), carpeta) then
+				Terrain:FillBall(Vector3.new(x, y, z), azar:NextNumber(3, 6.5), Enum.Material.Slate)
+			end
+		end
+	end
+end
+
+local function fuego(donde: Vector3, escala: number, padre: Instance)
+	local base = parte({
+		Size = Vector3.one * escala,
+		Position = donde,
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+	}, padre)
+	local llama = Instance.new("ParticleEmitter")
+	llama.Texture = "rbxasset://textures/particles/fire_main.dds"
+	llama.Color = ColorSequence.new(Color3.fromRGB(255, 190, 70), Color3.fromRGB(220, 60, 10))
+	llama.Size = NumberSequence.new(escala * 1.4, 0)
+	llama.Lifetime = NumberRange.new(0.5, 0.9)
+	llama.Speed = NumberRange.new(escala * 2, escala * 4)
+	llama.Rate = 30
+	llama.LightEmission = 0.8
+	llama.Parent = base
+	local luz = Instance.new("PointLight")
+	luz.Color = Color3.fromRGB(255, 150, 60)
+	luz.Range = 14 + escala * 4
+	luz.Brightness = 2
+	luz.Parent = base
+end
+
+local function letrero(donde: Vector3, texto: string, tam: number, padre: Part)
+	local cartel = Instance.new("BillboardGui")
+	cartel.Size = UDim2.fromScale(tam, tam / 2)
+	cartel.StudsOffsetWorldSpace = donde - padre.Position
+	cartel.MaxDistance = 260
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.Text = texto
+	t.TextScaled = true
+	t.Font = Enum.Font.FredokaOne
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.2
+	t.Parent = cartel
+	cartel.Parent = padre
+end
+
+local function casillasVisibles(carpeta: Instance)
+	for i, c in casillas do
+		local disco = parte({
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(1, 15, 15),
+			CFrame = CFrame.new(c.X, NIVEL_SUELO - 0.2, c.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(128, 122, 110),
+			Material = Enum.Material.Cobblestone,
+		}, carpeta)
+		disco.Name = "Casilla" .. i
+		letrero(Vector3.new(c.X, NIVEL_SUELO + 13, c.Z), Mapa.ICONOS[Mapa.TIPOS[i]] .. "\n" .. i, 7, disco)
+		for k = 1, 4 do
+			local a = k * math.pi / 2 + i
+			local p = Vector3.new(c.X + math.cos(a) * 42, NIVEL_SUELO, c.Z + math.sin(a) * 42)
+			tronco(p - Vector3.new(0, 2, 0), p + Vector3.new(0, 7, 0), 1.1, Color3.fromRGB(80, 56, 36), Enum.Material.Wood, carpeta)
+			fuego(p + Vector3.new(0, 8, 0), 1.3, carpeta)
+		end
+	end
+end
+
+local function puentes(carpeta: Instance)
+	local n = 0
+	for i = 1, #camino - 1 do
+		local a, b = camino[i], camino[i + 1]
+		local largo = (b - a).Magnitude
+		for s = 0, largo, 3 do
+			local p = a:Lerp(b, s / largo)
+			if distRio(p.X, p.Z) < 20 and distCasilla(p.X, p.Z) > 36 then
+				n += 1
+				local cf = CFrame.lookAt(p, Vector3.new(b.X, p.Y, b.Z))
+				parte({
+					Size = Vector3.new(12, 0.8, 3.1),
+					CFrame = cf * CFrame.new(0, -0.3, 0),
+					Color = Color3.fromRGB(128 + azar:NextInteger(-14, 14), 90, 54),
+					Material = Enum.Material.WoodPlanks,
+				}, carpeta)
+				if n % 3 == 0 then
+					for _, lado in { -6, 6 } do
+						local q = (cf * CFrame.new(lado, 0, 0)).Position
+						tronco(q - Vector3.new(0, 12, 0), q + Vector3.new(0, 4, 0), 0.8, Color3.fromRGB(78, 54, 34), Enum.Material.Wood, carpeta)
+					end
+				end
+			end
+		end
+	end
+end
+
+local function campamento(carpeta: Instance)
+	local c = casillas[1]
+	local fuera = Vector3.new(c.X, 0, c.Z).Unit
+	local lado = fuera:Cross(Vector3.yAxis)
+	local cafe = Color3.fromRGB(102, 70, 42)
+
+	local mesaPos = c + fuera * 26
+	local mesa = CFrame.lookAt(Vector3.new(mesaPos.X, NIVEL_SUELO + 3, mesaPos.Z), Vector3.new(c.X, NIVEL_SUELO + 3, c.Z))
+	local tabla = parte({ Size = Vector3.new(14, 0.8, 9), CFrame = mesa, Color = cafe, Material = Enum.Material.WoodPlanks }, carpeta)
+	for _, x in { -6, 6 } do
+		for _, z in { -3.5, 3.5 } do
+			parte({ Size = Vector3.new(0.9, 3, 0.9), CFrame = mesa * CFrame.new(x, -1.8, z), Color = cafe, Material = Enum.Material.Wood }, carpeta)
+		end
+	end
+	for i = 0, 19 do
+		parte({
+			Size = Vector3.new(1.7, 0.2, 1.7),
+			CFrame = mesa * CFrame.new(-4.5 + (i % 5) * 2.25, 0.5, -3 + (i // 5) * 2),
+			Color = Color3.fromHSV((i * 0.11) % 1, 0.55, 0.75),
+			Material = Enum.Material.Marble,
+		}, carpeta)
+	end
+	letrero(tabla.Position + Vector3.new(0, 14, 0), "EL TABLERO SALVAJE", 22, tabla)
+
+	for _, s in { -1, 1 } do
+		local t = c + lado * (30 * s) + fuera * 6
+		local cf = CFrame.lookAt(Vector3.new(t.X, NIVEL_SUELO + 4, t.Z), Vector3.new(c.X, NIVEL_SUELO + 4, c.Z))
+		for _, m in { -1, 1 } do
+			parte({
+				Size = Vector3.new(0.4, 10.6, 11),
+				CFrame = cf * CFrame.new(3.4 * m, 0, 0) * CFrame.Angles(0, 0, math.rad(40 * m)),
+				Color = Color3.fromRGB(188, 168, 120),
+				Material = Enum.Material.Fabric,
+			}, carpeta)
+		end
+	end
+
+	local f = c - fuera * 0 + lado * 18 + fuera * 20
+	for i = 1, 4 do
+		local a = i * math.pi / 4
+		local d = Vector3.new(math.cos(a), 0, math.sin(a)) * 2.4
+		local centro = Vector3.new(f.X, NIVEL_SUELO + 0.6, f.Z)
+		tronco(centro - d, centro + d, 0.9, cafe, Enum.Material.Wood, carpeta)
+	end
+	fuego(Vector3.new(f.X, NIVEL_SUELO + 2, f.Z), 2, carpeta)
+
+	local inicio = Instance.new("SpawnLocation")
+	inicio.Anchored = true
+	inicio.Size = Vector3.new(12, 1, 12)
+	inicio.Position = Vector3.new(c.X, NIVEL_SUELO - 1, c.Z)
+	inicio.Transparency = 1
+	inicio.CanCollide = false
+	inicio.Duration = 0
+	inicio.Parent = carpeta
+end
+
+local function templo(carpeta: Instance)
+	local c = casillas[NUM_CASILLAS]
+	local base = CFrame.lookAt(
+		Vector3.new(centroTemplo.X, NIVEL_SUELO, centroTemplo.Z),
+		Vector3.new(c.X, NIVEL_SUELO, c.Z)
+	)
+	local piedra = Color3.fromRGB(122, 122, 102)
+	for nivel = 0, 3 do
+		local ancho = 38 - nivel * 8
+		parte({
+			Size = Vector3.new(ancho, 5, ancho),
+			CFrame = base * CFrame.new(0, 2 + nivel * 5, 0),
+			Color = piedra:Lerp(Color3.fromRGB(80, 106, 66), nivel % 2 * 0.3),
+			Material = Enum.Material.Cobblestone,
+		}, carpeta)
+	end
+	for i = 1, 18 do
+		parte({
+			Size = Vector3.new(8, 1.2, 1.6),
+			CFrame = base * CFrame.new(0, i * 1.1 - 0.6, -26 + i * 1.05),
+			Color = Color3.fromRGB(150, 144, 120),
+			Material = Enum.Material.Slate,
+		}, carpeta)
+	end
+	for _, x in { -5.5, 5.5 } do
+		for _, z in { -5.5, 5.5 } do
+			local p = (base * CFrame.new(x, 19.5, z)).Position
+			tronco(p, p + Vector3.new(0, 10.5, 0), 2, piedra, Enum.Material.Slate, carpeta)
+		end
+	end
+	for _, x in { -6, 6 } do
+		local p = (base * CFrame.new(x, 0, -27)).Position
+		tronco(p - Vector3.new(0, 1, 0), p + Vector3.new(0, 4, 0), 2, piedra, Enum.Material.Slate, carpeta)
+		fuego(p + Vector3.new(0, 5, 0), 1.6, carpeta)
+	end
+	parte({ Size = Vector3.new(16, 2, 16), CFrame = base * CFrame.new(0, 31, 0), Color = piedra, Material = Enum.Material.Cobblestone }, carpeta)
+	local idolo = parte({
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.one * 4,
+		CFrame = base * CFrame.new(0, 24, 0),
+		Color = Color3.fromRGB(255, 196, 50),
+		Material = Enum.Material.Neon,
+	}, carpeta)
+	local luz = Instance.new("PointLight")
+	luz.Color = idolo.Color
+	luz.Range = 40
+	luz.Brightness = 3
+	luz.Parent = idolo
+	local chispas = Instance.new("Sparkles")
+	chispas.SparkleColor = idolo.Color
+	chispas.Parent = idolo
+end
+
+local function crater(carpeta: Instance)
+	local y = NIVEL_SUELO + VOLCAN_ALTO * (1 - 30 / VOLCAN_RADIO) ^ 1.6 - 14
+	local lava = parte({
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(2, 42, 42),
+		CFrame = CFrame.new(0, y, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(255, 96, 20),
+		Material = Enum.Material.Neon,
+	}, carpeta)
+	local luz = Instance.new("PointLight")
+	luz.Color = lava.Color
+	luz.Range = 60
+	luz.Brightness = 5
+	luz.Parent = lava
+	local humo = Instance.new("ParticleEmitter")
+	humo.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	humo.Color = ColorSequence.new(Color3.fromRGB(80, 70, 66), Color3.fromRGB(160, 155, 150))
+	humo.Size = NumberSequence.new(12, 45)
+	humo.Transparency = NumberSequence.new(0.35, 1)
+	humo.Lifetime = NumberRange.new(10, 14)
+	humo.Speed = NumberRange.new(10, 16)
+	humo.SpreadAngle = Vector2.new(12, 12)
+	humo.EmissionDirection = Enum.NormalId.Right
+	humo.Rate = 5
+	humo.Parent = lava
+end
+
+function Mapa.construir(): ({ Vector3 }, Folder)
+	local vieja = Workspace:FindFirstChild("Baseplate")
+	if vieja then
+		vieja:Destroy()
+	end
+	local carpeta = Instance.new("Folder")
+	carpeta.Name = "TableroMapa"
+	carpeta.Parent = Workspace
+
+	prepararRuta()
+	iluminacion()
+	generarTerreno()
+	task.wait(0.5)
+	vegetacion(carpeta)
+	casillasVisibles(carpeta)
+	puentes(carpeta)
+	campamento(carpeta)
+	templo(carpeta)
+	crater(carpeta)
+	return casillas, carpeta
+end
+
+return Mapa
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX5"><Properties><string name="Name">Tablero_2_Juego</string><ProtectedString name="Source"><![CDATA[-- Tablero_2_Juego  (Script dentro de ServerScriptService)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+local Terrain = Workspace.Terrain
+
+Players.CharacterAutoLoads = false
+Players.RespawnTime = 3
+
+local Mapa = require(script.Parent:WaitForChild("Tablero_1_Mapa"))
+local parte = Mapa.parte
+
+local RADIO_ARENA = 38
+local SUELO = 10
+local VIDAS_INICIALES = 3
+local VIDAS_MAX = 5
+
+---------------------------------------------------------------- remotos y estado
+local remotos = Instance.new("Folder")
+remotos.Name = "TableroRemotes"
+local function remoto(nombre: string): RemoteEvent
+	local r = Instance.new("RemoteEvent")
+	r.Name = nombre
+	r.Parent = remotos
+	return r
+end
+local rAnuncio = remoto("Anuncio")
+local rEfecto = remoto("Efecto")
+local rTirar = remoto("Tirar")
+remotos.Parent = ReplicatedStorage
+
+local estado = Instance.new("Folder")
+estado.Name = "TableroEstado"
+estado:SetAttribute("Fase", "cargando")
+estado:SetAttribute("Casilla", 1)
+estado:SetAttribute("Total", 20)
+estado:SetAttribute("Turno", 0)
+estado:SetAttribute("Texto", "Construyendo la isla...")
+estado.Parent = ReplicatedStorage
+
+local function anunciar(titulo: string, detalle: string?, color: Color3?, segundos: number?)
+	rAnuncio:FireAllClients(titulo, detalle or "", color or Color3.new(1, 1, 1), segundos or 3)
+end
+
+---------------------------------------------------------------- poderes
+type Poder = {
+	nombre: string,
+	detalle: string,
+	vida: number,
+	velocidad: number,
+	salto: number,
+	escala: number,
+	dano: { [string]: number },
+}
+local PODERES: { Poder } = {
+	{ nombre = "💪 Grandote", detalle = "Aguanta a las bestias. Le teme al agua.", vida = 160, velocidad = 15, salto = 52, escala = 1.3, dano = { bestia = 0.5, agua = 2 } },
+	{ nombre = "🏃 Veloz", detalle = "Corre muchisimo. Las arañas le pegan doble.", vida = 100, velocidad = 25, salto = 50, escala = 1, dano = { arana = 2 } },
+	{ nombre = "🦘 Saltarin", detalle = "Salta altisimo. El fuego y los rayos le duelen mas.", vida = 100, velocidad = 17, salto = 78, escala = 0.9, dano = { fuego = 1.5 } },
+	{ nombre = "✨ Curandero", detalle = "Cura a los que estan cerca. Tiene poca vida.", vida = 80, velocidad = 17, salto = 50, escala = 1, dano = {} },
+}
+
+local casillas: { Vector3 } = {}
+local efectos = Instance.new("Folder")
+efectos.Name = "TableroEfectos"
+efectos.Parent = Workspace
+
+local posicion = 1
+local enPartida = false
+local enEvento = false
+
+local function humanoide(p: Player): (Humanoid?, BasePart?, Model?)
+	local c = p.Character
+	if not c or not c.Parent then
+		return nil, nil, nil
+	end
+	local h = c:FindFirstChildOfClass("Humanoid")
+	local r = c:FindFirstChild("HumanoidRootPart")
+	if h and r and r:IsA("BasePart") and h.Health > 0 then
+		return h, r, c
+	end
+	return nil, nil, nil
+end
+
+local function vivos(): { Player }
+	local lista = {}
+	for _, p in Players:GetPlayers() do
+		if (p:GetAttribute("Vidas") or 0) > 0 and humanoide(p) then
+			table.insert(lista, p)
+		end
+	end
+	return lista
+end
+
+local function quedanVidas(): boolean
+	for _, p in Players:GetPlayers() do
+		if (p:GetAttribute("Vidas") or 0) > 0 then
+			return true
+		end
+	end
+	return false
+end
+
+local function dano(p: Player, cantidad: number, tipo: string)
+	if (p:GetAttribute("Vidas") or 0) <= 0 then
+		return
+	end
+	local h = humanoide(p)
+	local poder = PODERES[p:GetAttribute("Poder") or 1]
+	if h then
+		h:TakeDamage(cantidad * (poder.dano[tipo] or 1))
+	end
+end
+
+---------------------------------------------------------------- marcas de vida (en el brazo)
+local function marcas(p: Player)
+	local c = p.Character
+	if not c then
+		return
+	end
+	local vidas = p:GetAttribute("Vidas") or 0
+	local vieja = c:FindFirstChild("MarcasVida")
+	if vieja then
+		vieja:Destroy()
+	end
+	local carpeta = Instance.new("Folder")
+	carpeta.Name = "MarcasVida"
+	carpeta.Parent = c
+	local brazo = c:FindFirstChild("LeftLowerArm") or c:FindFirstChild("Left Arm")
+	if brazo and brazo:IsA("BasePart") then
+		for i = 1, vidas do
+			local m = Instance.new("Part")
+			m.Size = Vector3.new(0.12, 0.14, 0.7)
+			m.Material = Enum.Material.Neon
+			m.Color = Color3.fromRGB(255, 70, 60)
+			m.CanCollide = false
+			m.CanQuery = false
+			m.Massless = true
+			m.CFrame = brazo.CFrame * CFrame.new(-brazo.Size.X / 2 - 0.05, 0.5 - i * 0.22, 0)
+			local union = Instance.new("WeldConstraint")
+			union.Part0 = brazo
+			union.Part1 = m
+			union.Parent = m
+			m.Parent = carpeta
+		end
+	end
+	local cabeza = c:FindFirstChild("Head")
+	if cabeza and cabeza:IsA("BasePart") then
+		local viejo = cabeza:FindFirstChild("CartelPoder")
+		if viejo then
+			viejo:Destroy()
+		end
+		local cartel = Instance.new("BillboardGui")
+		cartel.Name = "CartelPoder"
+		cartel.Size = UDim2.fromScale(6, 1.6)
+		cartel.StudsOffset = Vector3.new(0, 2.6, 0)
+		cartel.MaxDistance = 90
+		local t = Instance.new("TextLabel")
+		t.Size = UDim2.fromScale(1, 1)
+		t.BackgroundTransparency = 1
+		t.TextScaled = true
+		t.Font = Enum.Font.FredokaOne
+		t.TextColor3 = Color3.new(1, 1, 1)
+		t.TextStrokeTransparency = 0.2
+		local poder = PODERES[p:GetAttribute("Poder") or 1]
+		t.Text = poder.nombre .. "\n" .. (if vidas > 0 then string.rep("❤️", vidas) else "👻 Fantasma")
+		t.Parent = cartel
+		cartel.Parent = cabeza
+	end
+end
+
+local function aplicarPoder(p: Player)
+	local h, _, c = humanoide(p)
+	if not h or not c then
+		return
+	end
+	local poder = PODERES[p:GetAttribute("Poder") or 1]
+	h.UseJumpPower = true
+	h.MaxHealth = poder.vida
+	h.Health = poder.vida
+	h.WalkSpeed = poder.velocidad
+	h.JumpPower = poder.salto
+	c:ScaleTo(poder.escala)
+	local fantasma = (p:GetAttribute("Vidas") or 0) <= 0
+	for _, d in c:GetDescendants() do
+		if d:IsA("BasePart") and d.Name ~= "HumanoidRootPart" then
+			d.Transparency = if fantasma then 0.65 else 0
+		end
+	end
+	marcas(p)
+end
+
+local function irACasilla(p: Player)
+	local c = p.Character
+	local centro = casillas[posicion]
+	if c and centro then
+		local a = math.random() * math.pi * 2
+		local donde = centro + Vector3.new(math.cos(a) * 11, 5, math.sin(a) * 11)
+		c:PivotTo(CFrame.lookAt(donde, Vector3.new(centro.X, donde.Y, centro.Z)))
+	end
+end
+
+local function preparar(p: Player)
+	p:SetAttribute("Vidas", VIDAS_INICIALES)
+	p:SetAttribute("Poder", math.random(1, #PODERES))
+end
+
+local function alAparecer(p: Player, c: Model)
+	local h = c:WaitForChild("Humanoid", 10)
+	if not h or not h:IsA("Humanoid") then
+		return
+	end
+	h.Died:Connect(function()
+		if enPartida and (p:GetAttribute("Vidas") or 0) > 0 then
+			p:SetAttribute("Vidas", p:GetAttribute("Vidas") - 1)
+			if p:GetAttribute("Vidas") == 0 then
+				anunciar("👻 " .. p.DisplayName .. " es un fantasma", "Un tesoro puede revivirlo", Color3.fromRGB(170, 170, 255), 3)
+			end
+		end
+		task.delay(3, function()
+			if p.Parent then
+				p:LoadCharacter()
+			end
+		end)
+	end)
+	task.wait(0.4)
+	if p.Character ~= c or not c.Parent then
+		return
+	end
+	aplicarPoder(p)
+	irACasilla(p)
+	local escudo = Instance.new("ForceField")
+	escudo.Parent = c
+	task.delay(3, function()
+		escudo:Destroy()
+	end)
+end
+
+local mapaListo = false
+local function alEntrar(p: Player)
+	preparar(p)
+	p.CharacterAdded:Connect(function(c)
+		alAparecer(p, c)
+	end)
+	if mapaListo then
+		p:LoadCharacter()
+	end
+end
+Players.PlayerAdded:Connect(alEntrar)
+for _, p in Players:GetPlayers() do
+	task.spawn(alEntrar, p)
+end
+
+---------------------------------------------------------------- utilidades de eventos
+local function cada(segundos: number, paso: (number, number) -> boolean?)
+	local t = 0
+	while t < segundos do
+		local dt = RunService.Heartbeat:Wait()
+		t += dt
+		if paso(math.min(t / segundos, 1), dt) == false then
+			break
+		end
+	end
+end
+
+local function sobre(centro: Vector3, y: number): Vector3
+	return Vector3.new(centro.X, y, centro.Z)
+end
+
+local function puntoArena(centro: Vector3, radio: number): Vector3
+	local a, r = math.random() * math.pi * 2, math.sqrt(math.random()) * radio
+	return Vector3.new(centro.X + math.cos(a) * r, SUELO, centro.Z + math.sin(a) * r)
+end
+
+local function barrera(centro: Vector3): Folder
+	local f = Instance.new("Folder")
+	f.Name = "Barrera"
+	for i = 1, 36 do
+		local a = i / 36 * math.pi * 2
+		local p = centro + Vector3.new(math.cos(a) * (RADIO_ARENA + 1), 0, math.sin(a) * (RADIO_ARENA + 1))
+		parte({
+			Size = Vector3.new(7.2, 34, 1),
+			CFrame = CFrame.lookAt(sobre(p, SUELO + 15), sobre(centro, SUELO + 15)),
+			Material = Enum.Material.ForceField,
+			Color = Color3.fromRGB(80, 220, 255),
+			Transparency = 0.4,
+			CanQuery = false,
+		}, f)
+	end
+	f.Parent = efectos
+	return f
+end
+
+local function aviso(centro: Vector3, radio: number): Part
+	return parte({
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.4, radio * 2, radio * 2),
+		CFrame = CFrame.new(centro.X, SUELO + 0.5, centro.Z) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(255, 40, 30),
+		Material = Enum.Material.Neon,
+		Transparency = 0.55,
+		CanCollide = false,
+		CanQuery = false,
+	}, efectos)
+end
+
+local function golpeArea(centro: Vector3, radio: number, cantidad: number, tipo: string)
+	for _, p in vivos() do
+		local _, r = humanoide(p)
+		if r then
+			local dx, dz = r.Position.X - centro.X, r.Position.Z - centro.Z
+			if dx * dx + dz * dz <= radio * radio and r.Position.Y < SUELO + 14 then
+				dano(p, cantidad, tipo)
+			end
+		end
+	end
+end
+
+local function sonido(id: string, donde: Instance, volumen: number?)
+	local s = Instance.new("Sound")
+	s.SoundId = id
+	s.Volume = volumen or 0.8
+	s.RollOffMaxDistance = 200
+	s.Parent = donde
+	s:Play()
+end
+
+---------------------------------------------------------------- estampida
+local function crearBestia(): (Model, { { p: BasePart, base: CFrame } })
+	local propio = Mapa.clonarModelo("Bestia")
+	if propio then
+		return propio, {}
+	end
+	local m = Instance.new("Model")
+	m.Name = "Bestia"
+	local piel = Color3.fromRGB(86, 74, 66)
+	local raiz = parte({ Size = Vector3.one, CFrame = CFrame.identity, Transparency = 1, CanCollide = false }, m)
+	m.PrimaryPart = raiz
+	local function pieza(tam: Vector3, cf: CFrame, color: Color3, esfera: boolean, material: Enum.Material?): Part
+		local p = parte({ Size = tam, CFrame = cf, Color = color, Material = material or Enum.Material.Leather, CanCollide = false }, m)
+		if esfera then
+			local malla = Instance.new("SpecialMesh")
+			malla.MeshType = Enum.MeshType.Sphere
+			malla.Parent = p
+		end
+		return p
+	end
+	pieza(Vector3.new(6, 5.6, 9), CFrame.new(0, 0.3, 0.5), piel, true)
+	pieza(Vector3.new(5.2, 5, 4.5), CFrame.new(0, 1.2, -1.8), piel, true)
+	pieza(Vector3.new(3.6, 3.4, 4.4), CFrame.new(0, 0.2, -5), piel, true)
+	pieza(Vector3.new(2.4, 1.8, 2.2), CFrame.new(0, -0.6, -6.8), piel, true)
+	local marfil = Color3.fromRGB(226, 214, 184)
+	pieza(Vector3.new(0.7, 2.6, 0.7), CFrame.new(0, 1.2, -7.2) * CFrame.Angles(math.rad(-30), 0, 0), marfil, true, Enum.Material.Marble)
+	for _, s in { -1, 1 } do
+		pieza(Vector3.new(0.45, 0.45, 0.45), CFrame.new(s * 1.45, 0.8, -6), Color3.fromRGB(255, 50, 20), true, Enum.Material.Neon)
+		pieza(Vector3.new(0.5, 1.6, 0.9), CFrame.new(s * 1.6, 2.2, -4) * CFrame.Angles(0, 0, math.rad(-25 * s)), piel, true)
+		pieza(Vector3.new(0.5, 2.2, 0.5), CFrame.new(s * 1.2, -0.7, -6.6) * CFrame.Angles(math.rad(-55), 0, math.rad(20 * s)), marfil, true, Enum.Material.Marble)
+	end
+	pieza(Vector3.new(0.5, 3, 0.5), CFrame.new(0, 0.8, 5.4) * CFrame.Angles(math.rad(40), 0, 0), piel, true)
+	local patas = {}
+	for _, x in { -1.9, 1.9 } do
+		for _, z in { -2.3, 3 } do
+			local cf = CFrame.new(x, -2.6, z)
+			local p = pieza(Vector3.new(1.7, 3.8, 1.9), cf, piel, false)
+			table.insert(patas, { p = p, base = cf })
+		end
+	end
+	local polvo = Instance.new("ParticleEmitter")
+	polvo.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	polvo.Color = ColorSequence.new(Color3.fromRGB(165, 135, 100))
+	polvo.Size = NumberSequence.new(3, 7)
+	polvo.Transparency = NumberSequence.new(0.5, 1)
+	polvo.Lifetime = NumberRange.new(0.6, 1)
+	polvo.Rate = 25
+	polvo.Speed = NumberRange.new(2, 5)
+	polvo.Parent = raiz
+	return m, patas
+end
+
+local function lanzarBestia(centro: Vector3, dir: Vector3, lado: number)
+	local costado = Vector3.new(-dir.Z, 0, dir.X)
+	local a = sobre(centro, SUELO + 4.4) - dir * RADIO_ARENA + costado * lado
+	local b = a + dir * RADIO_ARENA * 2
+	local m, patas = crearBestia()
+	m:PivotTo(CFrame.lookAt(a, b))
+	m.Parent = efectos
+	local golpeados = {}
+	local reloj = 0
+	cada(1.9, function(t, dt)
+		reloj += dt
+		local pos = a:Lerp(b, t) + Vector3.new(0, math.abs(math.sin(reloj * 14)) * 0.6, 0)
+		local cf = CFrame.lookAt(pos, pos + dir)
+		m:PivotTo(cf)
+		for i, pata in patas do
+			local giro = math.sin(reloj * 16 + (if i == 1 or i == 4 then 0 else math.pi)) * 0.6
+			pata.p.CFrame = cf * pata.base * CFrame.new(0, 1.6, 0) * CFrame.Angles(giro, 0, 0) * CFrame.new(0, -1.6, 0)
+		end
+		for _, p in vivos() do
+			local _, r = humanoide(p)
+			if r and not golpeados[p] then
+				local d = r.Position - pos
+				if Vector3.new(d.X, 0, d.Z).Magnitude < 5 and r.Position.Y < SUELO + 8.5 then
+					golpeados[p] = true
+					dano(p, 45, "bestia")
+					rEfecto:FireClient(p, "temblor", 1)
+				end
+			end
+		end
+		return nil
+	end)
+	m:Destroy()
+end
+
+local function oleada(centro: Vector3)
+	local ang = math.random() * math.pi * 2
+	local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
+	local costado = Vector3.new(-dir.Z, 0, dir.X)
+	local carriles = { -24, -12, 0, 12, 24 }
+	local elegidos = {}
+	local lista = vivos()
+	if #lista > 0 then
+		local _, r = humanoide(lista[math.random(#lista)])
+		if r then
+			local lado = (r.Position - centro):Dot(costado)
+			local i = math.clamp(math.floor(lado / 12 + 0.5) + 3, 1, 5)
+			table.insert(elegidos, table.remove(carriles, i))
+		end
+	end
+	for _ = 1, 2 do
+		table.insert(elegidos, table.remove(carriles, math.random(#carriles)))
+	end
+	local avisos = {}
+	for _, lado in elegidos do
+		local medio = sobre(centro, SUELO + 0.5) + costado * lado
+		table.insert(avisos, parte({
+			Size = Vector3.new(7, 0.2, RADIO_ARENA * 2),
+			CFrame = CFrame.lookAt(medio, medio + dir),
+			Color = Color3.fromRGB(255, 50, 30),
+			Material = Enum.Material.Neon,
+			Transparency = 0.65,
+			CanCollide = false,
+		}, efectos))
+	end
+	rEfecto:FireAllClients("temblor", 0.35)
+	task.wait(1.6)
+	for i, lado in elegidos do
+		avisos[i]:Destroy()
+		task.spawn(lanzarBestia, centro, dir, lado)
+	end
+end
+
+local function estampida(centro: Vector3)
+	anunciar("🦏 ¡ESTAMPIDA!", "Sal de las franjas rojas o salta", Color3.fromRGB(255, 160, 60), 3)
+	task.wait(2)
+	for _ = 1, 6 do
+		if not quedanVidas() then
+			break
+		end
+		oleada(centro)
+		task.wait(1.4)
+	end
+	task.wait(1.5)
+end
+
+---------------------------------------------------------------- arañas
+local function crearArana(): (Model, { { p: BasePart, base: CFrame } })
+	local propio = Mapa.clonarModelo("Arana")
+	if propio then
+		return propio, {}
+	end
+	local m = Instance.new("Model")
+	m.Name = "Arana"
+	local negro = Color3.fromRGB(28, 22, 24)
+	local function pieza(tam: Vector3, cf: CFrame, color: Color3, material: Enum.Material): Part
+		local p = parte({ Size = tam, CFrame = cf, Color = color, Material = material, CanCollide = false }, m)
+		local malla = Instance.new("SpecialMesh")
+		malla.MeshType = Enum.MeshType.Sphere
+		malla.Parent = p
+		return p
+	end
+	m.PrimaryPart = parte({ Size = Vector3.one, CFrame = CFrame.identity, Transparency = 1, CanCollide = false }, m)
+	pieza(Vector3.new(3.2, 2.4, 3.8), CFrame.new(0, 0.4, 1.7), negro, Enum.Material.Fabric)
+	pieza(Vector3.new(2, 1.6, 2.2), CFrame.new(0, 0, -0.7), negro, Enum.Material.Fabric)
+	pieza(Vector3.new(0.9, 0.3, 1.2), CFrame.new(0, 1.55, 2.2), Color3.fromRGB(190, 24, 24), Enum.Material.SmoothPlastic)
+	for _, x in { -0.45, 0.45 } do
+		pieza(Vector3.one * 0.42, CFrame.new(x, 0.35, -1.7), Color3.fromRGB(255, 40, 30), Enum.Material.Neon)
+	end
+	local patas = {}
+	for _, s in { -1, 1 } do
+		for i = 1, 4 do
+			local raiz = CFrame.new(s * 0.7, 0, -1.4 + i * 0.55) * CFrame.Angles(0, math.rad((i - 2.5) * -25 * s), 0)
+			local alto = raiz * CFrame.new(s * 1.2, 0.7, 0) * CFrame.Angles(0, 0, math.rad(32 * s))
+			local bajo = raiz * CFrame.new(s * 2.8, -0.15, 0) * CFrame.Angles(0, 0, math.rad(-55 * s))
+			for _, cf in { alto, bajo } do
+				local p = parte({ Size = Vector3.new(2.6, 0.32, 0.32), CFrame = cf, Color = negro, Material = Enum.Material.Fabric, CanCollide = false }, m)
+				table.insert(patas, { p = p, base = cf })
+			end
+		end
+	end
+	return m, patas
+end
+
+local function aranas(centro: Vector3)
+	anunciar("🕷️ ¡ARAÑAS GIGANTES!", "Tocalas 2 veces para aplastarlas", Color3.fromRGB(200, 120, 255), 3)
+	task.wait(1.5)
+	local lista = {}
+	for i = 1, 4 + #vivos() * 2 do
+		local m, patas = crearArana()
+		local a = i * 2.4
+		local pos = sobre(centro, SUELO + 1.6) + Vector3.new(math.cos(a), 0, math.sin(a)) * (RADIO_ARENA - 4)
+		m:PivotTo(CFrame.lookAt(pos, sobre(centro, pos.Y)))
+		m.Parent = efectos
+		local bicho = { m = m, patas = patas, pos = pos, golpes = 2, muerde = 0, viva = true }
+		local clic = Instance.new("ClickDetector")
+		clic.MaxActivationDistance = 60
+		clic.Parent = m
+		clic.MouseClick:Connect(function(p)
+			if not bicho.viva or (p:GetAttribute("Vidas") or 0) <= 0 then
+				return
+			end
+			bicho.golpes -= 1
+			local cuerpo = m.PrimaryPart or m:FindFirstChildWhichIsA("BasePart", true)
+			if cuerpo then
+				sonido("rbxasset://sounds/snap.mp3", cuerpo)
+			end
+			if bicho.golpes <= 0 then
+				bicho.viva = false
+				m:Destroy()
+			end
+		end)
+		table.insert(lista, bicho)
+	end
+
+	local reloj = 0
+	cada(24, function(_, dt)
+		reloj += dt
+		local quedan = 0
+		local objetivos = vivos()
+		for i, a in lista do
+			if a.viva then
+				quedan += 1
+				local mejor, dist = nil, math.huge
+				for _, p in objetivos do
+					local _, r = humanoide(p)
+					if r then
+						local d = (sobre(r.Position, a.pos.Y) - a.pos).Magnitude
+						if d < dist then
+							mejor, dist = p, d
+						end
+					end
+				end
+				if mejor then
+					local _, r = humanoide(mejor)
+					if r then
+						local meta = sobre(r.Position, a.pos.Y)
+						if dist > 2.5 then
+							a.pos += (meta - a.pos).Unit * 10.5 * dt
+						end
+						if (meta - a.pos).Magnitude > 0.1 then
+							local cf = CFrame.lookAt(a.pos, meta)
+							a.m:PivotTo(cf)
+							for k, pata in a.patas do
+								local sube = math.max(0, math.sin(reloj * 14 + ((k + 1) // 2) * 1.6 + i)) * 0.35
+								pata.p.CFrame = cf * CFrame.new(0, sube, 0) * pata.base
+							end
+						end
+						a.muerde -= dt
+						if dist < 4 and r.Position.Y < SUELO + 8 and a.muerde <= 0 then
+							a.muerde = 1
+							dano(mejor, 12, "arana")
+						end
+					end
+				end
+			end
+		end
+		return quedan > 0 and quedanVidas()
+	end)
+	for _, a in lista do
+		a.viva = false
+		a.m:Destroy()
+	end
+end
+
+---------------------------------------------------------------- inundación
+local function inundacion(centro: Vector3)
+	anunciar("🌊 ¡INUNDACIÓN!", "Sube a las rocas. ¡Hay pirañas!", Color3.fromRGB(70, 180, 255), 4)
+	local cosas = Instance.new("Folder")
+	cosas.Parent = efectos
+	local giro = math.random() * math.pi * 2
+	for i = 1, 4 do
+		local a = giro + i * math.pi / 2
+		local fuera = Vector3.new(math.cos(a), 0, math.sin(a))
+		local base = sobre(centro, SUELO) + fuera * 19
+		local function roca(tam: Vector3, pos: Vector3)
+			parte({ Size = tam, CFrame = CFrame.lookAt(pos, sobre(centro, pos.Y)), Color = Color3.fromRGB(104, 100, 94), Material = Enum.Material.Slate }, cosas)
+		end
+		local lado = Vector3.new(-fuera.Z, 0, fuera.X)
+		roca(Vector3.new(6, 6, 7), base + lado * 7.5 + Vector3.new(0, 3, 0))
+		roca(Vector3.new(10, 11.5, 9), base + Vector3.new(0, 5.75, 0))
+	end
+	task.wait(4)
+
+	local function llenar(alto: number)
+		Terrain:FillCylinder(CFrame.new(centro.X, 12 + alto / 2, centro.Z), alto, RADIO_ARENA, Enum.Material.Water)
+		sonido("rbxasset://sounds/impact_water.mp3", cosas)
+	end
+	llenar(4)
+	task.wait(1.5)
+	llenar(8)
+
+	local aletas = {}
+	for i = 1, 6 do
+		local w = Instance.new("WedgePart")
+		w.Anchored = true
+		w.CanCollide = false
+		w.Size = Vector3.new(0.3, 2, 2.4)
+		w.Color = Color3.fromRGB(70, 78, 86)
+		w.Parent = cosas
+		aletas[i] = w
+	end
+	local reloj, tic = 0, 0
+	cada(16, function(_, dt)
+		reloj += dt
+		tic += dt
+		for i, w in aletas do
+			local a = reloj * (0.7 + i * 0.08) + i
+			local r = 8 + i * 4
+			local p = Vector3.new(centro.X + math.cos(a) * r, 20.3, centro.Z + math.sin(a) * r)
+			w.CFrame = CFrame.lookAt(p, p + Vector3.new(-math.sin(a), 0, math.cos(a)))
+		end
+		if tic >= 0.5 then
+			tic = 0
+			for _, p in vivos() do
+				local _, r = humanoide(p)
+				if r and r.Position.Y < 20 then
+					dano(p, 7, "agua")
+				end
+			end
+		end
+		return quedanVidas()
+	end)
+
+	local medio = sobre(centro, 20)
+	local mitad = Vector3.new(RADIO_ARENA + 8, 12, RADIO_ARENA + 8)
+	local region = Region3.new(medio - mitad, medio + mitad):ExpandToGrid(4)
+	Terrain:ReplaceMaterial(region, 4, Enum.Material.Water, Enum.Material.Air)
+	cosas:Destroy()
+end
+
+---------------------------------------------------------------- volcán y rayos
+local function meteoro(centro: Vector3)
+	local objetivo = puntoArena(centro, RADIO_ARENA - 4)
+	local lista = vivos()
+	if #lista > 0 and math.random() < 0.5 then
+		local _, r = humanoide(lista[math.random(#lista)])
+		if r then
+			objetivo = sobre(r.Position, SUELO)
+		end
+	end
+	local marca = aviso(objetivo, 8)
+	local bola = parte({
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.one * 5,
+		Position = objetivo + Vector3.new(30, 80, 12),
+		Color = Color3.fromRGB(70, 36, 24),
+		Material = Enum.Material.CrackedLava,
+		CanCollide = false,
+	}, efectos)
+	local llama = Instance.new("Fire")
+	llama.Size = 10
+	llama.Parent = bola
+	local desde = bola.Position
+	cada(1.4, function(t)
+		bola.Position = desde:Lerp(objetivo + Vector3.new(0, 1, 0), t * t)
+		return nil
+	end)
+	bola:Destroy()
+	marca:Destroy()
+	local boom = Instance.new("Explosion")
+	boom.BlastPressure = 0
+	boom.BlastRadius = 8
+	boom.DestroyJointRadiusPercent = 0
+	boom.ExplosionType = Enum.ExplosionType.NoCraters
+	boom.Position = objetivo + Vector3.new(0, 1, 0)
+	boom.Parent = efectos
+	rEfecto:FireAllClients("temblor", 0.6)
+	golpeArea(objetivo, 8.5, 40, "fuego")
+end
+
+local function volcan(centro: Vector3)
+	anunciar("🌋 ¡EL VOLCÁN DESPERTÓ!", "Huye de los círculos rojos", Color3.fromRGB(255, 100, 40), 3)
+	rEfecto:FireAllClients("temblor", 1)
+	task.wait(1.5)
+	local fin = os.clock() + 18
+	while os.clock() < fin and quedanVidas() do
+		task.spawn(meteoro, centro)
+		task.wait(0.55)
+	end
+	task.wait(1.6)
+end
+
+local function rayo(centro: Vector3)
+	local objetivo = puntoArena(centro, RADIO_ARENA - 4)
+	local lista = vivos()
+	if #lista > 0 and math.random() < 0.55 then
+		local _, r = humanoide(lista[math.random(#lista)])
+		if r then
+			objetivo = sobre(r.Position, SUELO)
+		end
+	end
+	local marca = aviso(objetivo, 6)
+	task.wait(1)
+	marca:Destroy()
+	local trozos = {}
+	local antes = objetivo + Vector3.new(0, 90, 0)
+	for i = 8, 0, -1 do
+		local ruido = if i == 0 then Vector3.zero else Vector3.new(math.random(-5, 5), 0, math.random(-5, 5))
+		local ahora = objetivo + Vector3.new(0, i * 10, 0) + ruido
+		table.insert(trozos, parte({
+			Size = Vector3.new(0.9, 0.9, (ahora - antes).Magnitude),
+			CFrame = CFrame.lookAt((antes + ahora) / 2, ahora),
+			Color = Color3.fromRGB(210, 230, 255),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+		}, efectos))
+		antes = ahora
+	end
+	rEfecto:FireAllClients("flash")
+	golpeArea(objetivo, 6.5, 40, "fuego")
+	task.wait(0.18)
+	for _, t in trozos do
+		t:Destroy()
+	end
+end
+
+local function rayos(centro: Vector3)
+	anunciar("⚡ ¡TORMENTA!", "Muévete cuando veas el círculo", Color3.fromRGB(170, 200, 255), 3)
+	local hora, brillo = Lighting.ClockTime, Lighting.Brightness
+	Lighting.ClockTime = 18.3
+	Lighting.Brightness = 0.8
+	local nube = parte({
+		Size = Vector3.new(80, 1, 80),
+		Position = sobre(centro, SUELO + 45),
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+	}, efectos)
+	local lluvia = Instance.new("ParticleEmitter")
+	lluvia.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	lluvia.Color = ColorSequence.new(Color3.fromRGB(180, 205, 235))
+	lluvia.Size = NumberSequence.new(0.35)
+	lluvia.Squash = NumberSequence.new(3)
+	lluvia.Orientation = Enum.ParticleOrientation.VelocityParallel
+	lluvia.EmissionDirection = Enum.NormalId.Bottom
+	lluvia.Lifetime = NumberRange.new(0.7)
+	lluvia.Speed = NumberRange.new(65, 80)
+	lluvia.Rate = 700
+	lluvia.Parent = nube
+	task.wait(1.5)
+	local fin = os.clock() + 18
+	while os.clock() < fin and quedanVidas() do
+		task.spawn(rayo, centro)
+		task.wait(0.7)
+	end
+	task.wait(1.3)
+	nube:Destroy()
+	Lighting.ClockTime, Lighting.Brightness = hora, brillo
+end
+
+---------------------------------------------------------------- tesoro y cambio de cuerpos
+local function tesoro(centro: Vector3)
+	anunciar("💎 ¡TESORO!", "Ábrelo: +1 vida y revive a los fantasmas", Color3.fromRGB(255, 215, 70), 4)
+	local cofre = Instance.new("Model")
+	local base = CFrame.new(centro.X, SUELO + 2, centro.Z)
+	local caja = parte({ Size = Vector3.new(6, 3, 4), CFrame = base, Color = Color3.fromRGB(110, 68, 34), Material = Enum.Material.WoodPlanks }, cofre)
+	parte({ Shape = Enum.PartType.Cylinder, Size = Vector3.new(6, 4, 4), CFrame = base * CFrame.new(0, 1.5, 0), Color = Color3.fromRGB(128, 80, 40), Material = Enum.Material.WoodPlanks }, cofre)
+	for _, x in { -2.2, 2.2 } do
+		parte({ Size = Vector3.new(0.6, 3.2, 4.2), CFrame = base * CFrame.new(x, 0, 0), Color = Color3.fromRGB(230, 180, 50), Material = Enum.Material.Metal }, cofre)
+	end
+	local chispas = Instance.new("Sparkles")
+	chispas.SparkleColor = Color3.fromRGB(255, 220, 80)
+	chispas.Parent = caja
+	local boton = Instance.new("ProximityPrompt")
+	boton.ActionText = "Abrir"
+	boton.ObjectText = "Cofre"
+	boton.HoldDuration = 0.5
+	boton.MaxActivationDistance = 14
+	boton.RequiresLineOfSight = false
+	boton.Parent = caja
+	cofre.Parent = efectos
+
+	local abierto = false
+	boton.Triggered:Connect(function(quien)
+		if abierto or (quien:GetAttribute("Vidas") or 0) <= 0 then
+			return
+		end
+		abierto = true
+		for _, p in Players:GetPlayers() do
+			local v = p:GetAttribute("Vidas") or 0
+			p:SetAttribute("Vidas", math.min(v + 1, VIDAS_MAX))
+			if v <= 0 then
+				aplicarPoder(p)
+			else
+				local h = humanoide(p)
+				if h then
+					h.Health = h.MaxHealth
+				end
+				marcas(p)
+			end
+		end
+		rEfecto:FireAllClients("confeti")
+		anunciar("❤️ ¡Una vida más para todos!", quien.DisplayName .. " abrió el cofre", Color3.fromRGB(255, 120, 150), 3)
+	end)
+	local fin = os.clock() + 14
+	while not abierto and os.clock() < fin do
+		task.wait(0.2)
+	end
+	task.wait(1)
+	cofre:Destroy()
+end
+
+local eventos: { [string]: (Vector3) -> () } = {
+	estampida = estampida,
+	aranas = aranas,
+	inundacion = inundacion,
+	volcan = volcan,
+	rayos = rayos,
+	tesoro = tesoro,
+}
+
+local function cambio(centro: Vector3)
+	anunciar("🔄 ¡CAMBIO DE CUERPOS!", "Ahora juegas con otro cuerpo y otro poder", Color3.fromRGB(255, 90, 220), 4)
+	rEfecto:FireAllClients("flash")
+	local lista = vivos()
+	if #lista == 1 then
+		local p = lista[1]
+		p:SetAttribute("Poder", (p:GetAttribute("Poder") % #PODERES) + 1)
+		aplicarPoder(p)
+	elseif #lista > 1 then
+		local datos = {}
+		for i, p in lista do
+			local h = humanoide(p)
+			datos[i] = { poder = p:GetAttribute("Poder"), ropa = h and h:GetAppliedDescription() }
+		end
+		for i, p in lista do
+			local de = datos[(i % #lista) + 1]
+			p:SetAttribute("Poder", de.poder)
+			local h, _, c = humanoide(p)
+			if h and c and de.ropa then
+				c:ScaleTo(1)
+				pcall(function()
+					h:ApplyDescription(de.ropa)
+				end)
+			end
+			aplicarPoder(p)
+		end
+	end
+	task.wait(4)
+	local opciones = { "estampida", "aranas", "volcan", "rayos" }
+	eventos[opciones[math.random(#opciones)]](centro)
+end
+eventos.cambio = cambio
+
+eventos.final = function(centro: Vector3)
+	anunciar("🏛️ ¡EL TEMPLO!", "Sobrevive 25 segundos para ganar", Color3.fromRGB(255, 215, 70), 4)
+	task.wait(3)
+	local fin = os.clock() + 25
+	task.spawn(function()
+		while os.clock() < fin - 3 and quedanVidas() do
+			oleada(centro)
+			task.wait(2.2)
+		end
+	end)
+	while os.clock() < fin and quedanVidas() do
+		task.spawn(meteoro, centro)
+		task.wait(1.1)
+	end
+	task.wait(2)
+end
+
+---------------------------------------------------------------- dado
+local CARAS = {
+	{ cara = Enum.NormalId.Top, giro = CFrame.identity },
+	{ cara = Enum.NormalId.Front, giro = CFrame.Angles(math.rad(90), 0, 0) },
+	{ cara = Enum.NormalId.Right, giro = CFrame.Angles(0, 0, math.rad(90)) },
+	{ cara = Enum.NormalId.Left, giro = CFrame.Angles(0, 0, math.rad(-90)) },
+	{ cara = Enum.NormalId.Back, giro = CFrame.Angles(math.rad(-90), 0, 0) },
+	{ cara = Enum.NormalId.Bottom, giro = CFrame.Angles(math.rad(180), 0, 0) },
+}
+local PUNTOS = {
+	{ { 2, 2 } },
+	{ { 1, 1 }, { 3, 3 } },
+	{ { 1, 1 }, { 2, 2 }, { 3, 3 } },
+	{ { 1, 1 }, { 3, 1 }, { 1, 3 }, { 3, 3 } },
+	{ { 1, 1 }, { 3, 1 }, { 2, 2 }, { 1, 3 }, { 3, 3 } },
+	{ { 1, 1 }, { 3, 1 }, { 1, 2 }, { 3, 2 }, { 1, 3 }, { 3, 3 } },
+}
+
+local function tirarDado(centro: Vector3): number
+	local valor = math.random(1, 6)
+	local dado = parte({ Size = Vector3.one * 7, Color = Color3.fromRGB(245, 236, 214), Material = Enum.Material.Marble, CanCollide = false }, efectos)
+	for n, info in CARAS do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = info.cara
+		gui.CanvasSize = Vector2.new(300, 300)
+		gui.LightInfluence = 0.6
+		for _, punto in PUNTOS[n] do
+			local f = Instance.new("Frame")
+			f.AnchorPoint = Vector2.new(0.5, 0.5)
+			f.Position = UDim2.fromScale(punto[1] / 4, punto[2] / 4)
+			f.Size = UDim2.fromScale(0.17, 0.17)
+			f.BackgroundColor3 = Color3.fromRGB(150, 24, 24)
+			f.BorderSizePixel = 0
+			local redondo = Instance.new("UICorner")
+			redondo.CornerRadius = UDim.new(0.5, 0)
+			redondo.Parent = f
+			f.Parent = gui
+		end
+		gui.Parent = dado
+	end
+	sonido("rbxasset://sounds/electronicpingshort.wav", dado)
+	local final = CARAS[valor].giro
+	local arriba = sobre(centro, SUELO + 4)
+	cada(2.2, function(t)
+		local rebote = math.abs(math.cos(t * math.pi * 2.5)) * (1 - t) * 22
+		local falta = 1 - (1 - (1 - t) ^ 3)
+		local vueltas = CFrame.Angles(falta * 17, falta * 11, falta * 13)
+		dado.CFrame = CFrame.new(arriba + Vector3.new(0, rebote, 0)) * vueltas * final
+		return nil
+	end)
+	task.delay(2.5, function()
+		dado:Destroy()
+	end)
+	return valor
+end
+
+---------------------------------------------------------------- partida
+local pedido: Player? = nil
+rTirar.OnServerEvent:Connect(function(p)
+	if estado:GetAttribute("Fase") == "turno" and estado:GetAttribute("Turno") == p.UserId then
+		pedido = p
+	end
+end)
+
+-- Curandero
+task.spawn(function()
+	while true do
+		task.wait(1)
+		for _, p in vivos() do
+			if p:GetAttribute("Poder") == 4 then
+				local _, r = humanoide(p)
+				for _, otro in vivos() do
+					local h2, r2 = humanoide(otro)
+					if r and h2 and r2 and (r2.Position - r.Position).Magnitude < 16 then
+						h2.Health = math.min(h2.MaxHealth, h2.Health + (if otro == p then 2 else 5))
+					end
+				end
+			end
+		end
+	end
+end)
+
+-- Nadie se escapa de la casilla
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		if enPartida then
+			local centro = casillas[posicion]
+			for _, p in Players:GetPlayers() do
+				local _, r = humanoide(p)
+				if r then
+					local d = Vector3.new(r.Position.X - centro.X, 0, r.Position.Z - centro.Z).Magnitude
+					if d > RADIO_ARENA + (if enEvento then 2 else 10) or r.Position.Y < 0 then
+						irACasilla(p)
+					end
+				end
+			end
+		end
+	end
+end)
+
+casillas = Mapa.construir()
+estado:SetAttribute("Total", #casillas)
+mapaListo = true
+for _, p in Players:GetPlayers() do
+	task.spawn(function()
+		p:LoadCharacter()
+	end)
+end
+
+local function partida()
+	while #Players:GetPlayers() == 0 do
+		task.wait(1)
+	end
+	estado:SetAttribute("Fase", "lobby")
+	anunciar("EL TABLERO SALVAJE", "La partida está por empezar", Color3.fromRGB(120, 255, 150), 4)
+	for i = 15, 1, -1 do
+		estado:SetAttribute("Texto", "Empieza en " .. i)
+		task.wait(1)
+	end
+
+	posicion = 1
+	estado:SetAttribute("Casilla", 1)
+	enPartida = true
+	for _, p in Players:GetPlayers() do
+		preparar(p)
+		aplicarPoder(p)
+		irACasilla(p)
+	end
+	anunciar("Tienes 3 vidas", "Míralas en tu brazo. Lleguen juntos al templo.", Color3.fromRGB(255, 120, 120), 4)
+	task.wait(3)
+
+	local turno = 0
+	local gano = false
+	while quedanVidas() do
+		local todos = Players:GetPlayers()
+		if #todos == 0 then
+			break
+		end
+		turno = turno % #todos + 1
+		local jugador = todos[turno]
+
+		estado:SetAttribute("Fase", "turno")
+		estado:SetAttribute("Turno", jugador.UserId)
+		estado:SetAttribute("Texto", "Turno de " .. jugador.DisplayName)
+		pedido = nil
+		local limite = os.clock() + 12
+		while pedido ~= jugador and os.clock() < limite and jugador.Parent do
+			task.wait(0.1)
+		end
+
+		estado:SetAttribute("Fase", "dado")
+		estado:SetAttribute("Turno", 0)
+		local numero = tirarDado(casillas[posicion])
+		anunciar("🎲 " .. numero, "Avanzan " .. numero .. " casillas", Color3.new(1, 1, 1), 2)
+		task.wait(1.8)
+
+		posicion = math.min(posicion + numero, #casillas)
+		rEfecto:FireAllClients("transicion")
+		task.wait(0.6)
+		for _, p in Players:GetPlayers() do
+			irACasilla(p)
+		end
+		estado:SetAttribute("Casilla", posicion)
+		task.wait(1.2)
+
+		local tipo = Mapa.TIPOS[posicion]
+		estado:SetAttribute("Fase", "evento")
+		estado:SetAttribute("Texto", "¡Sobrevivan!")
+		local centro = casillas[posicion]
+		local pared = barrera(centro)
+		enEvento = true
+		local ok, fallo = pcall(eventos[tipo], centro)
+		if not ok then
+			warn("Fallo el evento " .. tipo .. ": " .. tostring(fallo))
+		end
+		enEvento = false
+		pared:Destroy()
+
+		if posicion == #casillas and quedanVidas() then
+			gano = true
+			break
+		end
+		if quedanVidas() then
+			anunciar("✅ ¡Sobrevivieron!", nil, Color3.fromRGB(120, 255, 140), 2)
+			task.wait(2.5)
+		end
+	end
+
+	estado:SetAttribute("Fase", "fin")
+	estado:SetAttribute("Turno", 0)
+	if gano then
+		estado:SetAttribute("Texto", "¡Ganaron!")
+		anunciar("🏆 ¡ESCAPARON DE LA ISLA!", "El ídolo es suyo", Color3.fromRGB(255, 215, 70), 8)
+		rEfecto:FireAllClients("confeti")
+	else
+		estado:SetAttribute("Texto", "La isla ganó")
+		anunciar("💀 LA ISLA GANÓ", "Inténtenlo otra vez", Color3.fromRGB(255, 80, 80), 6)
+	end
+	task.wait(10)
+
+	enPartida = false
+	posicion = 1
+	estado:SetAttribute("Casilla", 1)
+	efectos:ClearAllChildren()
+	for _, p in Players:GetPlayers() do
+		preparar(p)
+		task.spawn(function()
+			p:LoadCharacter()
+		end)
+	end
+end
+
+while true do
+	partida()
+end
+]]></ProtectedString></Properties></Item></Item><Item class="ServerStorage" referent="RBX8"><Properties><string name="Name">ServerStorage</string></Properties><Item class="Folder" referent="RBX7"><Properties><string name="Name">Modelos</string></Properties></Item></Item><Item class="StarterPlayer" referent="RBX11"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX10"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX9"><Properties><string name="Name">Tablero_3_Pantalla</string><ProtectedString name="Source"><![CDATA[-- Tablero_3_Pantalla  (LocalScript dentro de StarterPlayer > StarterPlayerScripts)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local SoundService = game:GetService("SoundService")
+local Workspace = game:GetService("Workspace")
+
+-- Pega aquí el ID de tu música, por ejemplo "rbxassetid://123456"
+local MUSICA = ""
+
+local jugador = Players.LocalPlayer
+local remotos = ReplicatedStorage:WaitForChild("TableroRemotes")
+local estado = ReplicatedStorage:WaitForChild("TableroEstado")
+local rTirar = remotos:WaitForChild("Tirar") :: RemoteEvent
+local rAnuncio = remotos:WaitForChild("Anuncio") :: RemoteEvent
+local rEfecto = remotos:WaitForChild("Efecto") :: RemoteEvent
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "TableroGui"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = false
+gui.Parent = jugador:WaitForChild("PlayerGui")
+
+local function redondear(obj: Instance, r: number?)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, r or 12)
+	c.Parent = obj
+end
+
+local function texto(padre: Instance, pos: UDim2, tam: UDim2, maximo: number): TextLabel
+	local t = Instance.new("TextLabel")
+	t.AnchorPoint = Vector2.new(0.5, 0)
+	t.Position = pos
+	t.Size = tam
+	t.BackgroundTransparency = 1
+	t.Font = Enum.Font.FredokaOne
+	t.TextColor3 = Color3.new(1, 1, 1)
+	t.TextStrokeTransparency = 0.3
+	t.TextScaled = true
+	t.Text = ""
+	local limite = Instance.new("UITextSizeConstraint")
+	limite.MaxTextSize = maximo
+	limite.Parent = t
+	t.Parent = padre
+	return t
+end
+
+-- barra de arriba
+local barra = Instance.new("Frame")
+barra.AnchorPoint = Vector2.new(0.5, 0)
+barra.Position = UDim2.new(0.5, 0, 0, 6)
+barra.Size = UDim2.new(0.44, 0, 0, 58)
+barra.BackgroundColor3 = Color3.fromRGB(34, 24, 16)
+barra.BackgroundTransparency = 0.25
+redondear(barra)
+local borde = Instance.new("UIStroke")
+borde.Color = Color3.fromRGB(212, 164, 80)
+borde.Thickness = 2
+borde.Parent = barra
+barra.Parent = gui
+local lTexto = texto(barra, UDim2.new(0.5, 0, 0, 3), UDim2.new(0.95, 0, 0, 28), 22)
+local lCasilla = texto(barra, UDim2.new(0.5, 0, 0, 32), UDim2.new(0.95, 0, 0, 20), 16)
+lCasilla.TextColor3 = Color3.fromRGB(255, 214, 120)
+
+-- mi poder y mis vidas
+local lVidas = texto(gui, UDim2.new(0.13, 0, 0, 72), UDim2.new(0.24, 0, 0, 30), 24)
+local lPoder = texto(gui, UDim2.new(0.13, 0, 0, 104), UDim2.new(0.24, 0, 0, 22), 18)
+local lDetalle = texto(gui, UDim2.new(0.13, 0, 0, 128), UDim2.new(0.24, 0, 0, 36), 13)
+lDetalle.TextWrapped = true
+
+local DETALLES = {
+	{ "💪 Grandote", "Aguanta a las bestias. Le teme al agua." },
+	{ "🏃 Veloz", "Corre mucho. Las arañas le pegan doble." },
+	{ "🦘 Saltarin", "Salta altísimo. Fuego y rayos duelen más." },
+	{ "✨ Curandero", "Cura a los de cerca. Poca vida." },
+}
+
+local boton = Instance.new("TextButton")
+boton.AnchorPoint = Vector2.new(0.5, 1)
+boton.Position = UDim2.new(0.5, 0, 0.86, 0)
+boton.Size = UDim2.new(0.28, 0, 0, 64)
+boton.BackgroundColor3 = Color3.fromRGB(214, 120, 30)
+boton.Font = Enum.Font.FredokaOne
+boton.TextColor3 = Color3.new(1, 1, 1)
+boton.TextScaled = true
+boton.Text = "🎲 TIRAR DADO"
+boton.Visible = false
+redondear(boton, 18)
+boton.Parent = gui
+boton.Activated:Connect(function()
+	rTirar:FireServer()
+	boton.Visible = false
+end)
+
+local function actualizar()
+	lTexto.Text = estado:GetAttribute("Texto") or ""
+	lCasilla.Text = "Casilla " .. (estado:GetAttribute("Casilla") or 1) .. " de " .. (estado:GetAttribute("Total") or 20)
+	boton.Visible = estado:GetAttribute("Fase") == "turno" and estado:GetAttribute("Turno") == jugador.UserId
+	local vidas = jugador:GetAttribute("Vidas") or 0
+	lVidas.Text = if vidas > 0 then string.rep("❤️", vidas) else "👻"
+	local d = DETALLES[jugador:GetAttribute("Poder") or 1]
+	lPoder.Text = d[1]
+	lDetalle.Text = d[2]
+end
+estado.AttributeChanged:Connect(actualizar)
+jugador.AttributeChanged:Connect(actualizar)
+actualizar()
+
+-- anuncios grandes
+local titulo = texto(gui, UDim2.new(0.5, 0, 0.2, 0), UDim2.new(0.8, 0, 0, 64), 56)
+local detalle = texto(gui, UDim2.new(0.5, 0, 0.2, 68), UDim2.new(0.8, 0, 0, 30), 24)
+local turnoAnuncio = 0
+rAnuncio.OnClientEvent:Connect(function(t: string, d: string, color: Color3, segundos: number)
+	turnoAnuncio += 1
+	local mio = turnoAnuncio
+	titulo.Text, detalle.Text = t, d
+	titulo.TextColor3 = color
+	titulo.Size = UDim2.new(0.4, 0, 0, 30)
+	TweenService:Create(titulo, TweenInfo.new(0.35, Enum.EasingStyle.Back), { Size = UDim2.new(0.8, 0, 0, 64) }):Play()
+	task.delay(segundos, function()
+		if mio == turnoAnuncio then
+			titulo.Text, detalle.Text = "", ""
+		end
+	end)
+end)
+
+-- efectos de pantalla
+local function capa(color: Color3): Frame
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, 0, 1, 100)
+	f.Position = UDim2.new(0, 0, 0, -100)
+	f.BackgroundColor3 = color
+	f.BackgroundTransparency = 1
+	f.BorderSizePixel = 0
+	f.ZIndex = 10
+	f.Parent = gui
+	return f
+end
+local blanco = capa(Color3.new(1, 1, 1))
+local negro = capa(Color3.new(0, 0, 0))
+local rojo = capa(Color3.fromRGB(200, 0, 0))
+
+local function destello(f: Frame, inicio: number, segundos: number)
+	f.BackgroundTransparency = inicio
+	TweenService:Create(f, TweenInfo.new(segundos), { BackgroundTransparency = 1 }):Play()
+end
+
+local temblor = 0
+RunService:BindToRenderStep("TemblorTablero", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	if temblor > 0.01 then
+		local camara = Workspace.CurrentCamera
+		if camara then
+			local function r()
+				return (math.random() - 0.5) * temblor
+			end
+			camara.CFrame = camara.CFrame * CFrame.new(r(), r(), 0)
+		end
+		temblor *= math.exp(-4 * dt)
+	end
+end)
+
+local function confeti()
+	for _ = 1, 90 do
+		local p = Instance.new("Frame")
+		p.Size = UDim2.fromOffset(math.random(6, 12), math.random(10, 18))
+		p.Position = UDim2.new(math.random(), 0, -0.1 - math.random() * 0.4, 0)
+		p.BackgroundColor3 = Color3.fromHSV(math.random(), 0.8, 1)
+		p.BorderSizePixel = 0
+		p.Rotation = math.random(0, 360)
+		p.Parent = gui
+		local caida = TweenService:Create(p, TweenInfo.new(2.5 + math.random() * 2), {
+			Position = UDim2.new(p.Position.X.Scale + (math.random() - 0.5) * 0.2, 0, 1.1, 0),
+			Rotation = p.Rotation + math.random(-360, 360),
+		})
+		caida:Play()
+		task.delay(4.6, function()
+			p:Destroy()
+		end)
+	end
+end
+
+rEfecto.OnClientEvent:Connect(function(nombre: string, valor: number?)
+	if nombre == "temblor" then
+		temblor = math.max(temblor, (valor or 0.5) * 1.4)
+	elseif nombre == "flash" then
+		destello(blanco, 0.2, 0.5)
+	elseif nombre == "transicion" then
+		TweenService:Create(negro, TweenInfo.new(0.5), { BackgroundTransparency = 0 }):Play()
+		task.delay(1.4, function()
+			destello(negro, 0, 0.8)
+		end)
+	elseif nombre == "confeti" then
+		confeti()
+	end
+end)
+
+-- pantalla roja cuando te pegan
+local function vigilar(c: Model)
+	local h = c:WaitForChild("Humanoid", 10)
+	if h and h:IsA("Humanoid") then
+		local antes = h.Health
+		h.HealthChanged:Connect(function(ahora)
+			if ahora < antes - 3 then
+				destello(rojo, 0.55, 0.6)
+			end
+			antes = ahora
+		end)
+	end
+end
+jugador.CharacterAdded:Connect(vigilar)
+if jugador.Character then
+	task.spawn(vigilar, jugador.Character)
+end
+
+if MUSICA ~= "" then
+	local s = Instance.new("Sound")
+	s.SoundId = MUSICA
+	s.Looped = true
+	s.Volume = 0.35
+	s.Parent = SoundService
+	s:Play()
+end
+]]></ProtectedString></Properties></Item></Item></Item></roblox>
