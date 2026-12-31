@@ -1,0 +1,245 @@
+<roblox version="4"><Item class="Folder" referent="R0"><Properties><string name="Name">SistemaLanzamiento</string></Properties><Item class="RemoteEvent" referent="R1"><Properties><string name="Name">Lanzamiento</string></Properties></Item><Item class="Script" referent="R2"><Properties><string name="Name">Servidor</string><token name="RunContext">1</token><ProtectedString name="Source"><![CDATA[-- SERVIDOR: revisa que el jugador esté en la línea y calcula qué tan lejos llega
+local Players = game:GetService("Players")
+
+local remoto = script.Parent:WaitForChild("Lanzamiento")
+local linea = workspace:WaitForChild("MapaBrainrots"):WaitForChild("Inicio"):WaitForChild("LineaSalida")
+
+-- Valor de cada uno de los 6 cuadros de la barra (de abajo hacia arriba)
+local PUNTOS = { 2, 4, 6, 8, 10, 15 }
+-- Distancia (en studs) que llega el lanzamiento en cada cuadro
+local DISTANCIAS = { 60, 130, 230, 370, 560, 800 }
+local ESPERA = 2 -- segundos mínimos entre lanzamientos
+local FINAL_Z = -2495 -- para que no atraviese el muro de la meta
+
+local ultimo = {}
+
+local function enLaLinea(raiz)
+	local p = linea.CFrame:PointToObjectSpace(raiz.Position)
+	-- margen extra por el retraso de la red
+	return math.abs(p.X) <= linea.Size.X / 2 + 4
+		and math.abs(p.Z) <= linea.Size.Z / 2 + 4
+		and p.Y > 0 and p.Y < 12
+end
+
+remoto.OnServerEvent:Connect(function(jugador, altura)
+	if type(altura) ~= "number" or altura ~= altura then return end
+	altura = math.clamp(altura, 0, 1)
+
+	local ahora = os.clock()
+	if ultimo[jugador] and ahora - ultimo[jugador] < ESPERA then return end
+
+	local personaje = jugador.Character
+	local raiz = personaje and personaje:FindFirstChild("HumanoidRootPart")
+	if not raiz or not enLaLinea(raiz) then return end
+	ultimo[jugador] = ahora
+
+	local cuadro = math.min(math.floor(altura * 6) + 1, 6)
+	-- "Fuerza" sirve para futuras mejoras: jugador:SetAttribute("Fuerza", 1.5)
+	local fuerza = jugador:GetAttribute("Fuerza") or 1
+	local inicio = raiz.Position
+	local finZ = math.max(inicio.Z - DISTANCIAS[cuadro] * fuerza, FINAL_Z)
+	local fin = Vector3.new(inicio.X, 1.5, finZ)
+
+	jugador:SetAttribute("UltimoLanzamiento", math.floor(inicio.Z - finZ))
+	remoto:FireAllClients(jugador, inicio, fin, PUNTOS[cuadro])
+end)
+
+Players.PlayerRemoving:Connect(function(jugador)
+	ultimo[jugador] = nil
+end)
+]]></ProtectedString></Properties></Item><Item class="Script" referent="R3"><Properties><string name="Name">Cliente</string><token name="RunContext">2</token><ProtectedString name="Source"><![CDATA[-- CLIENTE: barra, rayita que sube y baja, clic y animación del lanzamiento
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local jugador = Players.LocalPlayer
+local remoto = script.Parent:WaitForChild("Lanzamiento")
+local mapa = workspace:WaitForChild("MapaBrainrots")
+local linea = mapa:WaitForChild("Inicio"):WaitForChild("LineaSalida")
+
+local TIEMPO_SUBIDA = 0.9 -- segundos en ir de abajo a arriba (menos = más difícil)
+local SEGUIR_CON_CAMARA = true
+local PUNTOS = { 2, 4, 6, 8, 10, 15 } -- igual que en el Servidor
+local NEGRO = Color3.new(0, 0, 0)
+local BLANCO = Color3.new(1, 1, 1)
+
+---------------- INTERFAZ ----------------
+local function crear(clase, props, padre)
+	local obj = Instance.new(clase)
+	for k, v in pairs(props) do
+		obj[k] = v
+	end
+	obj.Parent = padre
+	return obj
+end
+
+local function texto(props, padre, grosor)
+	props.BackgroundTransparency = 1
+	props.Font = Enum.Font.FredokaOne
+	props.TextColor3 = props.TextColor3 or BLANCO
+	props.TextScaled = true
+	local t = crear("TextLabel", props, padre)
+	crear("UIStroke", { Thickness = grosor or 4, Color = NEGRO }, t)
+	return t
+end
+
+local gui = crear("ScreenGui", {
+	Name = "BarraLanzamiento", ResetOnSpawn = false, Enabled = false, DisplayOrder = 5,
+}, jugador:WaitForChild("PlayerGui"))
+
+local barra = crear("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.44),
+	Size = UDim2.fromScale(0.2, 0.62),
+	BackgroundColor3 = BLANCO,
+}, gui)
+crear("UIAspectRatioConstraint", { AspectRatio = 0.22, DominantAxis = Enum.DominantAxis.Height,
+	AspectType = Enum.AspectType.ScaleWithParentSize }, barra)
+crear("UICorner", { CornerRadius = UDim.new(0.5, 0) }, barra)
+crear("UIStroke", { Thickness = 5, Color = NEGRO }, barra)
+crear("UIGradient", {
+	Rotation = 90,
+	Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 245, 85)),
+		ColorSequenceKeypoint.new(0.35, Color3.fromRGB(165, 235, 80)),
+		ColorSequenceKeypoint.new(0.62, Color3.fromRGB(255, 215, 65)),
+		ColorSequenceKeypoint.new(0.82, Color3.fromRGB(255, 140, 40)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(235, 50, 45)),
+	}),
+}, barra)
+
+for i = 1, 5 do
+	crear("Frame", {
+		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, i / 6),
+		Size = UDim2.new(1, 0, 0, 4), BackgroundColor3 = NEGRO, BorderSizePixel = 0,
+	}, barra)
+end
+
+local brillo = crear("Frame", {
+	Position = UDim2.fromScale(0.13, 0.04), Size = UDim2.fromScale(0.18, 0.92),
+	BackgroundColor3 = BLANCO, BackgroundTransparency = 0.65, BorderSizePixel = 0,
+}, barra)
+crear("UICorner", { CornerRadius = UDim.new(1, 0) }, brillo)
+
+local rayita = crear("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 1),
+	Size = UDim2.fromScale(1.25, 0.05), BackgroundColor3 = BLANCO, ZIndex = 3,
+}, barra)
+crear("UICorner", { CornerRadius = UDim.new(1, 0) }, rayita)
+crear("UIStroke", { Thickness = 4, Color = NEGRO }, rayita)
+
+local puntos = texto({
+	AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(1.2, 0.5),
+	Size = UDim2.fromScale(0.75, 1.8), TextXAlignment = Enum.TextXAlignment.Left, Text = "+2",
+}, rayita, 5)
+
+local aviso = texto({
+	AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.82),
+	Size = UDim2.fromScale(0.8, 0.07), Text = "¡Haz clic para lanzar!",
+}, gui)
+
+---------------- LÓGICA ----------------
+local altura = 0
+local inicioTiempo = 0
+local ocupado = false
+
+local function enLaLinea()
+	local personaje = jugador.Character
+	local raiz = personaje and personaje:FindFirstChild("HumanoidRootPart")
+	local humano = personaje and personaje:FindFirstChildOfClass("Humanoid")
+	if not raiz or not humano or humano.Health <= 0 then return false end
+	local p = linea.CFrame:PointToObjectSpace(raiz.Position)
+	return math.abs(p.X) <= linea.Size.X / 2
+		and math.abs(p.Z) <= linea.Size.Z / 2 + 0.5
+		and p.Y > 0 and p.Y < 8
+end
+
+RunService.RenderStepped:Connect(function()
+	if ocupado then return end
+	local dentro = enLaLinea()
+	if dentro and not gui.Enabled then
+		inicioTiempo = os.clock()
+		aviso.Text = "¡Haz clic para lanzar!"
+	end
+	gui.Enabled = dentro
+	if not dentro then return end
+
+	-- sube y baja: 0 → 1 → 0
+	local t = ((os.clock() - inicioTiempo) / TIEMPO_SUBIDA) % 2
+	altura = if t <= 1 then t else 2 - t
+	rayita.Position = UDim2.fromScale(0.5, 1 - altura)
+	puntos.Text = "+" .. PUNTOS[math.min(math.floor(altura * 6) + 1, 6)]
+end)
+
+local function lanzar()
+	if ocupado or not gui.Enabled then return end
+	ocupado = true
+	local a = altura
+	aviso.Text = if a >= 5 / 6 then "¡PERFECTO!"
+		elseif a >= 4 / 6 then "¡Genial!"
+		elseif a >= 2 / 6 then "¡Bien!"
+		else "Casi..."
+	remoto:FireServer(a)
+	task.wait(0.7)
+	gui.Enabled = false
+	task.wait(2.6)
+	ocupado = false
+end
+
+UserInputService.InputBegan:Connect(function(entrada, usadaPorElJuego)
+	if usadaPorElJuego then return end
+	if entrada.UserInputType == Enum.UserInputType.MouseButton1
+		or entrada.KeyCode == Enum.KeyCode.ButtonR2 then
+		lanzar()
+	end
+end)
+-- En celular solo cuenta un toque (no al mover el joystick o la cámara)
+UserInputService.TouchTapInWorld:Connect(function(_, usadoPorInterfaz)
+	if not usadoPorInterfaz then lanzar() end
+end)
+
+---------------- ANIMACIÓN DEL LANZAMIENTO ----------------
+remoto.OnClientEvent:Connect(function(quien, inicio, fin, ganados)
+	local bola = crear("Part", {
+		Shape = Enum.PartType.Ball, Size = Vector3.new(3, 3, 3), Color = Color3.fromRGB(255, 80, 60),
+		Material = Enum.Material.SmoothPlastic, Anchored = true, CanCollide = false,
+		CanTouch = false, CanQuery = false, Position = inicio,
+	}, workspace)
+	local a0 = crear("Attachment", { Position = Vector3.new(0, 1, 0) }, bola)
+	local a1 = crear("Attachment", { Position = Vector3.new(0, -1, 0) }, bola)
+	crear("Trail", { Attachment0 = a0, Attachment1 = a1, Lifetime = 0.35,
+		Transparency = NumberSequence.new(0.2, 1) }, bola)
+
+	local distancia = (fin - inicio).Magnitude
+	local duracion = math.clamp(distancia / 300, 0.8, 2.2)
+	local alto = math.min(distancia * 0.18, 55)
+	local camara = workspace.CurrentCamera
+	local seguir = SEGUIR_CON_CAMARA and quien == jugador
+	if seguir then camara.CameraType = Enum.CameraType.Scriptable end
+
+	local t = 0
+	while t < 1 do
+		t = math.min(t + RunService.RenderStepped:Wait() / duracion, 1)
+		bola.Position = inicio:Lerp(fin, t) + Vector3.new(0, 4 * alto * t * (1 - t), 0)
+		if seguir then
+			camara.CFrame = CFrame.lookAt(bola.Position + Vector3.new(0, 12, 30), bola.Position)
+		end
+	end
+
+	-- cartel donde cae
+	local cartel = crear("BillboardGui", {
+		Size = UDim2.fromOffset(220, 60), StudsOffset = Vector3.new(0, 6, 0), AlwaysOnTop = true,
+	}, bola)
+	local letrero = texto({ Size = UDim2.fromScale(1, 1),
+		Text = "+" .. ganados .. "  (" .. math.floor(inicio.Z - fin.Z) .. " m)" }, cartel, 3)
+	TweenService:Create(letrero, TweenInfo.new(0.4, Enum.EasingStyle.Back), { Rotation = 4 }):Play()
+	Debris:AddItem(bola, 3)
+
+	if seguir then
+		task.wait(1)
+		camara.CameraType = Enum.CameraType.Custom
+	end
+end)
+]]></ProtectedString></Properties></Item></Item></roblox>
